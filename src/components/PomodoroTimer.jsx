@@ -24,6 +24,10 @@ function playSoftChime() {
     if (!AudioCtx) return;
 
     const ctx = new AudioCtx();
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+
     const now = ctx.currentTime;
     const notes = [392.0, 493.88]; // G4 -> B4 gentle interval
 
@@ -42,6 +46,11 @@ function playSoftChime() {
       osc.start(now + idx * 0.22);
       osc.stop(now + idx * 0.22 + 1.15);
     });
+
+    // Release the audio context once the gentle chime finishes fading out.
+    window.setTimeout(() => {
+      ctx.close().catch(() => {});
+    }, 1500);
   } catch {
     // Ignore audio errors if the browser blocks autoplay.
   }
@@ -161,6 +170,14 @@ export default function PomodoroTimer({
     };
   }, [isRunning, secondsLeft, activeMode.label]);
 
+  // Keep latest sound preference & toggle handler in refs to avoid restarting effects.
+  const soundEnabledRef = useRef(soundEnabled);
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
+
+  const toggleRunRef = useRef(null);
+
   // Core countdown interval.
   useEffect(() => {
     if (!isRunning) {
@@ -196,7 +213,7 @@ export default function PomodoroTimer({
             endTime: null,
           });
 
-          if (soundEnabled) playSoftChime();
+          if (soundEnabledRef.current) playSoftChime();
 
           if (mode === 'focus') {
             onFocusComplete();
@@ -213,7 +230,7 @@ export default function PomodoroTimer({
     const interval = window.setInterval(tick, 250);
     return () => window.clearInterval(interval);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isRunning, mode, soundEnabled]);
+  }, [isRunning, mode]);
 
   const handleModeChange = (nextMode) => {
     const nextSeconds = (settings[nextMode] || 25) * 60;
@@ -256,6 +273,38 @@ export default function PomodoroTimer({
       endTime: nextEndTime,
     });
   };
+
+  toggleRunRef.current = handleToggleRun;
+
+  // Spacebar shortcut to start/pause/resume when not typing or focused on a control.
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.code !== 'Space' && event.key !== ' ') return;
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+
+      const target = event.target;
+      if (target instanceof HTMLElement) {
+        const tag = target.tagName;
+        if (
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          tag === 'BUTTON' ||
+          tag === 'A' ||
+          target.isContentEditable ||
+          target.getAttribute('role') === 'button'
+        ) {
+          return;
+        }
+      }
+
+      event.preventDefault();
+      toggleRunRef.current?.();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const handleReset = () => {
     endTimeRef.current = null;
@@ -437,6 +486,15 @@ export default function PomodoroTimer({
           <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
         </button>
       </div>
+
+      {/* Quiet keyboard shortcut hint (desktop) */}
+      <p className="mt-3 hidden text-center text-[11px] text-[#566173] sm:block">
+        Press{' '}
+        <kbd className="rounded border border-[#242c38] bg-[#0f1319] px-1.5 py-0.5 font-sans text-[10px] text-[#8c97a8]">
+          Space
+        </kbd>{' '}
+        to {isRunning ? 'pause' : 'start'}
+      </p>
 
       {/* Gentle session-complete notice */}
       {notice && (
