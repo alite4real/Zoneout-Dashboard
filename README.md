@@ -2,7 +2,7 @@
 
 A calm, distraction-free personal focus dashboard built with **Vite**, **React**, and **Tailwind CSS**.
 
-Designed with a muted dark-mode palette (deep charcoal/slate backgrounds, soft off-white text, subtle borders, and zero neon), it runs entirely in your browser with no backend, no accounts, and no tracking.
+Designed with **three selectable themes**—**Slate** (muted dark charcoal), **Honey** (warm light butter-paper yellow), and **Amber** (deep obsidian black with yellow & amber accents)—it runs entirely in your browser with no backend, no accounts, and no tracking.
 
 > **Live Demo:** [https://zoneout-dashboard.vercel.app/](https://zoneout-dashboard.vercel.app/)
 
@@ -22,6 +22,9 @@ Designed with a muted dark-mode palette (deep charcoal/slate backgrounds, soft o
 - **Quick Scratchpad**
   - A quiet notes area that saves automatically on every keystroke.
   - Shows word/character counts, last-saved time, and a safe two-click **Clear** button.
+- **Three Themes & Gentle UI Sounds**
+  - Switch instantly between **Slate**, **Honey**, and **Amber** from the header—saved automatically with zero flicker on refresh.
+  - Optional synthesized Web Audio API button clicks, task-check pops, and completion chimes, all controlled by one mute toggle.
 - **Daily Completion Streak**
   - Automatically logs a day when you complete at least one task or finish a Focus session.
   - Displays your current streak, best streak, today's counts, and a 7-day history row.
@@ -31,6 +34,7 @@ Designed with a muted dark-mode palette (deep charcoal/slate backgrounds, soft o
 ## Privacy & Data Storage
 
 Everything is saved locally in your browser using `localStorage` under `zoneout:*` keys:
+- `zoneout:theme` — selected dashboard theme (`slate`, `honey`, or `amber`)
 - `zoneout:tasks` — checklist items and completion dates
 - `zoneout:notes` — scratchpad text and last-saved timestamp
 - `zoneout:timer-settings` — custom Focus / Break durations
@@ -59,6 +63,9 @@ zoneout-dashboard/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── public/
+│   ├── logo.png
+│   └── favicon.png
 └── src/
     ├── main.jsx
     ├── index.css
@@ -72,7 +79,8 @@ zoneout-dashboard/
     ├── hooks/
     │   └── useLocalStorage.js
     └── utils/
-        └── date.js
+        ├── date.js
+        └── sound.js
 ```
 
 ---

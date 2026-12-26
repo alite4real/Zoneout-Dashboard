@@ -1,15 +1,24 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="slate">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <title>Zoneout Dashboard</title>
     <meta
       name="description"
       content="A calm, distraction-free personal dashboard with a Pomodoro timer, daily checklist, scratchpad, and streak tracker."
     />
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('zoneout:theme'));
+        if (saved === 'honey' || saved === 'slate' || saved === 'amber') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#0e1116] text-[#e4e9ef] antialiased selection:bg-[#7ba69e]/30 selection:text-[#f0f4f8]">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

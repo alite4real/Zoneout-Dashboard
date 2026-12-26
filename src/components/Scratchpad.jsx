@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Check, Eraser } from 'lucide-react';
+import { playClick } from '../utils/sound';
 
 /**
  * A distraction-free scratchpad that saves every keystroke to localStorage.
  */
-export default function Scratchpad({ notes, onChangeNotes }) {
+export default function Scratchpad({ notes, onChangeNotes, soundEnabled }) {
   const [confirmClear, setConfirmClear] = useState(false);
 
   const wordCount = notes.text.trim()
@@ -20,6 +21,7 @@ export default function Scratchpad({ notes, onChangeNotes }) {
 
   const handleClearClick = () => {
     if (!notes.text) return;
+    if (soundEnabled) playClick();
     if (!confirmClear) {
       setConfirmClear(true);
       window.setTimeout(() => setConfirmClear(false), 3000);
@@ -30,14 +32,14 @@ export default function Scratchpad({ notes, onChangeNotes }) {
   };
 
   return (
-    <section className="flex h-full flex-col rounded-2xl border border-[#242c38] bg-[#141921] p-5 sm:p-6">
+    <section className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors sm:p-6">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-medium tracking-wide text-[#e4e9ef]">
+          <h2 className="text-sm font-medium tracking-wide text-[var(--text-primary)]">
             Scratchpad
           </h2>
-          <p className="text-xs text-[#647082]">
+          <p className="text-xs text-[var(--text-muted)]">
             Quick thoughts, links, or reminders.
           </p>
         </div>
@@ -48,8 +50,8 @@ export default function Scratchpad({ notes, onChangeNotes }) {
             onClick={handleClearClick}
             className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs transition-colors ${
               confirmClear
-                ? 'border-[#b87e7e]/45 bg-[#b87e7e]/15 text-[#d9b2b2]'
-                : 'border-[#242c38] bg-[#1a202b] text-[#8c97a8] hover:border-[#323d4e] hover:text-[#e4e9ef]'
+                ? 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger-text)]'
+                : 'border-[var(--border)] bg-[var(--bg-control)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]'
             }`}
           >
             <Eraser className="h-3 w-3" />
@@ -68,17 +70,19 @@ export default function Scratchpad({ notes, onChangeNotes }) {
         placeholder="Jot down anything on your mind..."
         aria-label="Quick scratchpad notes"
         rows={9}
-        className="w-full flex-1 resize-none rounded-xl border border-[#242c38] bg-[#0f1319] p-3.5 text-sm leading-relaxed text-[#d8dfe7] placeholder-[#566173] transition-colors focus:border-[#7da39b]/50 focus:outline-none"
+        className="w-full flex-1 resize-none rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] p-3.5 text-sm leading-relaxed text-[var(--text-body)] placeholder-[var(--text-placeholder)] transition-colors focus:border-[var(--accent-focus-border-strong)] focus:outline-none"
       />
 
       {/* Footer metadata */}
-      <div className="mt-3 flex items-center justify-between text-[11px] text-[#647082]">
+      <div className="mt-3 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
         <span className="tabular-nums">
           {wordCount} {wordCount === 1 ? 'word' : 'words'} · {notes.text.length} chars
         </span>
-        <span className="flex items-center gap-1 text-[#7da39b]/90">
+        <span className="flex items-center gap-1 text-[var(--accent-focus)]">
           <Check className="h-3 w-3" />
-          {formattedUpdated ? `Saved at ${formattedUpdated}` : 'Auto-saved locally'}
+          {notes.text.length > 0 && formattedUpdated
+            ? `Saved at ${formattedUpdated}`
+            : 'Auto-saved locally'}
         </span>
       </div>
     </section>
