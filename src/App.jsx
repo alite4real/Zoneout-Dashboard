@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import { Heart } from 'lucide-react';
 import Header from './components/Header';
+import QuoteCarousel from './components/QuoteCarousel';
 import PomodoroTimer from './components/PomodoroTimer';
 import StreakCounter from './components/StreakCounter';
 import TaskChecklist from './components/TaskChecklist';
@@ -172,6 +173,8 @@ export default function App() {
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-200">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
         <Header theme={theme} onChangeTheme={handleChangeTheme} />
+
+        <QuoteCarousel soundEnabled={soundEnabled} />
 
         <main className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
           {/* Top-left: Pomodoro timer */}

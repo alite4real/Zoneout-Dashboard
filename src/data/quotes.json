@@ -1,0 +1,1290 @@
+{
+  "dataset": "Zonote Verified Motivational Quotes",
+  "language": "en",
+  "totalQuotes": 182,
+  "categories": [
+    "start",
+    "focus",
+    "discipline",
+    "resilience",
+    "time",
+    "learning",
+    "rest"
+  ],
+  "quotes": [
+    {
+      "id": 1,
+      "text": "He who has begun has half done. Dare to be wise; begin!",
+      "author": "Horace",
+      "category": "start",
+      "source": "Epistles, Book I, Epistle 2"
+    },
+    {
+      "id": 2,
+      "text": "A journey of a thousand miles begins beneath your feet.",
+      "author": "Laozi",
+      "category": "start",
+      "source": "Tao Te Ching, Chapter 64"
+    },
+    {
+      "id": 3,
+      "text": "Do what you can, with what you have, where you are.",
+      "author": "Theodore Roosevelt",
+      "category": "start",
+      "source": "An Autobiography (1913)"
+    },
+    {
+      "id": 4,
+      "text": "Well done is better than well said.",
+      "author": "Benjamin Franklin",
+      "category": "start",
+      "source": "Poor Richard's Almanack (1737)"
+    },
+    {
+      "id": 5,
+      "text": "Lay hold of today's task, and you will not need to depend so much upon tomorrow's. While we are postponing, life speeds by.",
+      "author": "Seneca the Younger",
+      "category": "start",
+      "source": "Moral Letters to Lucilius, Letter I"
+    },
+    {
+      "id": 6,
+      "text": "Procrastination brings loss, delay danger.",
+      "author": "Desiderius Erasmus",
+      "category": "start",
+      "source": "Adolescens"
+    },
+    {
+      "id": 7,
+      "text": "Leave nothing for to-morrow which can be done to-day.",
+      "author": "Abraham Lincoln",
+      "category": "start",
+      "source": "Notes for a Law Lecture (1850)"
+    },
+    {
+      "id": 8,
+      "text": "First say to yourself what you would be; and then do what you have to do.",
+      "author": "Epictetus",
+      "category": "start",
+      "source": "Discourses, Book III, Chapter 23"
+    },
+    {
+      "id": 9,
+      "text": "Practice yourself, for heaven's sake, in little things; and thence proceed to greater.",
+      "author": "Epictetus",
+      "category": "start",
+      "source": "Discourses, Book I, Chapter 18"
+    },
+    {
+      "id": 10,
+      "text": "It is common sense to take a method and try it; if it fails, admit it frankly and try another. But above all, try something.",
+      "author": "Franklin D. Roosevelt",
+      "category": "start",
+      "source": "Oglethorpe University Address (1932)"
+    },
+    {
+      "id": 11,
+      "text": "Until you dig a hole, you plant a tree, you water it and make it survive, you haven't done a thing. You are just talking.",
+      "author": "Wangari Maathai",
+      "category": "start",
+      "source": "Goldman Environmental Prize Speech (2006)"
+    },
+    {
+      "id": 12,
+      "text": "There is no more miserable human being than one in whom nothing is habitual but indecision.",
+      "author": "William James",
+      "category": "start",
+      "source": "The Principles of Psychology (1890)"
+    },
+    {
+      "id": 13,
+      "text": "The man of action is not the headstrong fool who rushes into danger with no thought for himself, but the man who puts into practice the things he knows.",
+      "author": "Cesare Pavese",
+      "category": "start",
+      "source": "This Business of Living (1938)"
+    },
+    {
+      "id": 14,
+      "text": "At dawn, when you have trouble getting out of bed, tell yourself: 'I have to go to work — as a human being.'",
+      "author": "Marcus Aurelius",
+      "category": "start",
+      "source": "Meditations, Book V, 1"
+    },
+    {
+      "id": 15,
+      "text": "You must do the thing you think you cannot do.",
+      "author": "Eleanor Roosevelt",
+      "category": "start",
+      "source": "You Learn by Living (1960)"
+    },
+    {
+      "id": 16,
+      "text": "If you see what is right and fail to act on it, you lack courage.",
+      "author": "Confucius",
+      "category": "start",
+      "source": "The Analects"
+    },
+    {
+      "id": 17,
+      "text": "Whatever you can do or dream you can, begin it. Boldness has genius, power and magic in it!",
+      "author": "John Anster",
+      "category": "start",
+      "source": "Translation of Goethe's Faust (1835), popularized by W. H. Murray (1951)"
+    },
+    {
+      "id": 18,
+      "text": "Do the day's work.",
+      "author": "Calvin Coolidge",
+      "category": "start",
+      "source": "Have Faith in Massachusetts (1919)"
+    },
+    {
+      "id": 19,
+      "text": "Act, act in the living present!",
+      "author": "Henry Wadsworth Longfellow",
+      "category": "start",
+      "source": "A Psalm of Life (1838)"
+    },
+    {
+      "id": 20,
+      "text": "We cannot procrastinate. The world of the future is in our making. Tomorrow is now.",
+      "author": "Eleanor Roosevelt",
+      "category": "start",
+      "source": "Tomorrow Is Now (1963)"
+    },
+    {
+      "id": 21,
+      "text": "Opportunity comes, but it doesn't come often, so seize it when it does come.",
+      "author": "Charlie Munger",
+      "category": "start",
+      "source": "Quoted in Damn Right! (2000)"
+    },
+    {
+      "id": 22,
+      "text": "It isn't enough to talk about peace. One must believe in it. And it isn't enough to believe in it. One must work at it.",
+      "author": "Eleanor Roosevelt",
+      "category": "start",
+      "source": "Voice of America Broadcast (1951)"
+    },
+    {
+      "id": 23,
+      "text": "Restlessness is discontent — and discontent is the first necessity of progress.",
+      "author": "Thomas Edison",
+      "category": "start",
+      "source": "The Diary and Sundry Observations of Thomas Alva Edison (1948)"
+    },
+    {
+      "id": 24,
+      "text": "One can never consent to creep when one feels an impulse to soar.",
+      "author": "Helen Keller",
+      "category": "start",
+      "source": "The Story of My Life (1903)"
+    },
+    {
+      "id": 25,
+      "text": "Far better it is to dare mighty things, to win glorious triumphs, even though checkered by failure, than to rank with those poor spirits who neither enjoy much nor suffer much.",
+      "author": "Theodore Roosevelt",
+      "category": "start",
+      "source": "The Strenuous Life (1899)"
+    },
+    {
+      "id": 26,
+      "text": "The credit belongs to the man who is actually in the arena.",
+      "author": "Theodore Roosevelt",
+      "category": "start",
+      "source": "Citizenship in a Republic Speech (April 23, 1910)"
+    },
+    {
+      "id": 27,
+      "text": "Stand up, be bold, be strong. Take the whole responsibility on your own shoulders, and know that you are the creator of your own destiny.",
+      "author": "Swami Vivekananda",
+      "category": "start",
+      "source": "Complete Works of Swami Vivekananda"
+    },
+    {
+      "id": 28,
+      "text": "Concentrate every minute on doing what's in front of you with precise and genuine seriousness, tenderly, willingly, with justice. And on freeing yourself from all other distractions.",
+      "author": "Marcus Aurelius",
+      "category": "focus",
+      "source": "Meditations, Book II, 5"
+    },
+    {
+      "id": 29,
+      "text": "Because most of what we say and do is not essential. If you can eliminate it, you'll have more time, and more tranquillity. Ask yourself at every moment, 'Is this necessary?'",
+      "author": "Marcus Aurelius",
+      "category": "focus",
+      "source": "Meditations, Book IV, 24"
+    },
+    {
+      "id": 30,
+      "text": "The art of being wise is the art of knowing what to overlook.",
+      "author": "William James",
+      "category": "focus",
+      "source": "The Principles of Psychology (1890)"
+    },
+    {
+      "id": 31,
+      "text": "A wealth of information creates a poverty of attention, and a need to allocate that attention efficiently among the overabundance of information sources that might consume it.",
+      "author": "Herbert A. Simon",
+      "category": "focus",
+      "source": "Computers, Communications and the Public Interest (1971)"
+    },
+    {
+      "id": 32,
+      "text": "Every time that a human being succeeds in making an effort of attention with the sole idea of increasing his grasp of truth, he acquires a greater aptitude for grasping it, even if his effort produces no visible fruit.",
+      "author": "Simone Weil",
+      "category": "focus",
+      "source": "Reflections on the Right Use of School Studies (1942)"
+    },
+    {
+      "id": 33,
+      "text": "It is not enough to be industrious; so are the ants. What are you industrious about?",
+      "author": "Henry David Thoreau",
+      "category": "focus",
+      "source": "Letter to Harrison Blake (1857)"
+    },
+    {
+      "id": 34,
+      "text": "Simplify, simplify.",
+      "author": "Henry David Thoreau",
+      "category": "focus",
+      "source": "Walden (1854)"
+    },
+    {
+      "id": 35,
+      "text": "It's only by saying no that you can concentrate on the things that are really important.",
+      "author": "Steve Jobs",
+      "category": "focus",
+      "source": "BusinessWeek Interview (2004)"
+    },
+    {
+      "id": 36,
+      "text": "The powers of the mind are like the rays of the sun; when they are concentrated, they illumine.",
+      "author": "Swami Vivekananda",
+      "category": "focus",
+      "source": "Complete Works of Swami Vivekananda"
+    },
+    {
+      "id": 37,
+      "text": "The mind is sharper and keener in seclusion and uninterrupted solitude. Be alone, that is the secret of invention; be alone, that is when ideas are born.",
+      "author": "Nikola Tesla",
+      "category": "focus",
+      "source": "The New York Times (1934)"
+    },
+    {
+      "id": 38,
+      "text": "Who is everywhere is nowhere.",
+      "author": "Seneca the Younger",
+      "category": "focus",
+      "source": "Moral Letters to Lucilius, Letter II"
+    },
+    {
+      "id": 39,
+      "text": "When a man does not know what harbour he is making for, no wind is the right wind.",
+      "author": "Seneca the Younger",
+      "category": "focus",
+      "source": "Moral Letters to Lucilius, Letter LXXI"
+    },
+    {
+      "id": 40,
+      "text": "Being busy does not always mean real work. Seeming to do is not doing.",
+      "author": "Thomas Edison",
+      "category": "focus",
+      "source": "The Diary and Sundry Observations of Thomas Alva Edison"
+    },
+    {
+      "id": 41,
+      "text": "Lose no time. Be always employed in something useful. Cut off all unnecessary actions.",
+      "author": "Benjamin Franklin",
+      "category": "focus",
+      "source": "Autobiography (1791), Thirteen Virtues: Industry"
+    },
+    {
+      "id": 42,
+      "text": "Truth is ever to be found in simplicity, and not in the multiplicity and confusion of things.",
+      "author": "Isaac Newton",
+      "category": "focus",
+      "source": "Fragments from a Treatise on Revelation"
+    },
+    {
+      "id": 43,
+      "text": "The things you think about determine the quality of your mind. Your soul takes on the color of your thoughts.",
+      "author": "Marcus Aurelius",
+      "category": "focus",
+      "source": "Meditations, Book V, 16"
+    },
+    {
+      "id": 44,
+      "text": "A man thinking or working is always alone, let him be where he will.",
+      "author": "Henry David Thoreau",
+      "category": "focus",
+      "source": "Walden (1854)"
+    },
+    {
+      "id": 45,
+      "text": "Come, seek, for search is the foundation of fortune: every success depends upon focusing the heart.",
+      "author": "Rumi",
+      "category": "focus",
+      "source": "Masnavi"
+    },
+    {
+      "id": 46,
+      "text": "Paying attention is a form of reciprocity with the living world, receiving the gifts with open eyes and open heart.",
+      "author": "Robin Wall Kimmerer",
+      "category": "focus",
+      "source": "Braiding Sweetgrass (2013)"
+    },
+    {
+      "id": 47,
+      "text": "Let all your things have their places. Let each part of your business have its time.",
+      "author": "Benjamin Franklin",
+      "category": "focus",
+      "source": "Autobiography (1791), Thirteen Virtues: Order"
+    },
+    {
+      "id": 48,
+      "text": "One must be sane to think clearly, but one can think deeply and be quite insane.",
+      "author": "Nikola Tesla",
+      "category": "focus",
+      "source": "Modern Mechanics and Inventions (1934)"
+    },
+    {
+      "id": 49,
+      "text": "The powers of the mind should be concentrated and the mind turned back upon itself; as the darkest places reveal their secrets before the penetrating rays of the sun, so will the concentrated mind penetrate its own innermost secrets.",
+      "author": "Swami Vivekananda",
+      "category": "focus",
+      "source": "Complete Works of Swami Vivekananda"
+    },
+    {
+      "id": 50,
+      "text": "The universe is change; our life is what our thoughts make it.",
+      "author": "Marcus Aurelius",
+      "category": "focus",
+      "source": "Meditations, Book IV, 3"
+    },
+    {
+      "id": 51,
+      "text": "Some things are in our control and others not. Things in our control are opinion, pursuit, desire, aversion, and, in a word, whatever are our own actions.",
+      "author": "Epictetus",
+      "category": "focus",
+      "source": "The Enchiridion, Section 1"
+    },
+    {
+      "id": 52,
+      "text": "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+      "author": "Will Durant",
+      "category": "discipline",
+      "source": "The Story of Philosophy (1926), summarizing Aristotle"
+    },
+    {
+      "id": 53,
+      "text": "The best preparation for good work tomorrow is to do good work today.",
+      "author": "Elbert Hubbard",
+      "category": "discipline",
+      "source": "The Note Book (1927)"
+    },
+    {
+      "id": 54,
+      "text": "Resolve to perform what you ought. Perform without fail what you resolve.",
+      "author": "Benjamin Franklin",
+      "category": "discipline",
+      "source": "Autobiography (1791), Thirteen Virtues: Resolution"
+    },
+    {
+      "id": 55,
+      "text": "Diligence is the mother of good fortune.",
+      "author": "Miguel de Cervantes",
+      "category": "discipline",
+      "source": "Don Quixote, Part I (1605)"
+    },
+    {
+      "id": 56,
+      "text": "Few things are impossible to diligence and skill.",
+      "author": "Samuel Johnson",
+      "category": "discipline",
+      "source": "The History of Rasselas (1759)"
+    },
+    {
+      "id": 57,
+      "text": "For the great things are not done by impulse, but by a series of small things brought together.",
+      "author": "Vincent van Gogh",
+      "category": "discipline",
+      "source": "Letter to Theo van Gogh (October 1882)"
+    },
+    {
+      "id": 58,
+      "text": "In all human affairs there are efforts, and there are results, and the strength of the effort is the measure of the result.",
+      "author": "James Allen",
+      "category": "discipline",
+      "source": "As a Man Thinketh (1902)"
+    },
+    {
+      "id": 59,
+      "text": "If there is effort, there is always accomplishment.",
+      "author": "Jigoro Kano",
+      "category": "discipline",
+      "source": "Quoted in Black Belt: Judo Skills and Techniques (2006)"
+    },
+    {
+      "id": 60,
+      "text": "Striving for success without hard work is like trying to harvest where you haven't planted.",
+      "author": "David Bly",
+      "category": "discipline",
+      "source": "Quoted in Peace of Mind (1995)"
+    },
+    {
+      "id": 61,
+      "text": "What it boils down to is one percent inspiration and ninety-nine percent perspiration.",
+      "author": "Thomas Edison",
+      "category": "discipline",
+      "source": "Press Conference (1929)"
+    },
+    {
+      "id": 62,
+      "text": "Opportunity is missed by most people because it is dressed in overalls and looks like work.",
+      "author": "Thomas Edison",
+      "category": "discipline",
+      "source": "Attributed in An Enemy Called Average (1990)"
+    },
+    {
+      "id": 63,
+      "text": "Work is the grand cure of all the maladies and miseries that ever beset mankind — honest work, which you intend getting done.",
+      "author": "Thomas Carlyle",
+      "category": "discipline",
+      "source": "Inaugural Address at the University of Edinburgh (1866)"
+    },
+    {
+      "id": 64,
+      "text": "You must practise diligently in order to understand how to win.",
+      "author": "Miyamoto Musashi",
+      "category": "discipline",
+      "source": "The Book of Five Rings (c. 1645)"
+    },
+    {
+      "id": 65,
+      "text": "The heights by great men reached and kept were not attained by sudden flight, but they, while their companions slept, were toiling upward in the night.",
+      "author": "Henry Wadsworth Longfellow",
+      "category": "discipline",
+      "source": "The Ladder of Saint Augustine (1850)"
+    },
+    {
+      "id": 66,
+      "text": "Take no thought of the harvest, but only of proper sowing.",
+      "author": "T. S. Eliot",
+      "category": "discipline",
+      "source": "The Rock (1934)"
+    },
+    {
+      "id": 67,
+      "text": "Whatever piece of business you have in hand, before stopping, do all the labor pertaining to it which can then be done.",
+      "author": "Abraham Lincoln",
+      "category": "discipline",
+      "source": "Notes for a Law Lecture (1850)"
+    },
+    {
+      "id": 68,
+      "text": "Improvement can only come through intelligent and straightforward effort.",
+      "author": "Theodore Roosevelt",
+      "category": "discipline",
+      "source": "The Strenuous Life (1899)"
+    },
+    {
+      "id": 69,
+      "text": "Nothing great was ever achieved without enthusiasm.",
+      "author": "Ralph Waldo Emerson",
+      "category": "discipline",
+      "source": "Essays: First Series, 'Circles' (1841)"
+    },
+    {
+      "id": 70,
+      "text": "Without courage, you can't practice any other virtue consistently.",
+      "author": "Maya Angelou",
+      "category": "discipline",
+      "source": "USA Today Interview (1988)"
+    },
+    {
+      "id": 71,
+      "text": "The plans of the diligent surely lead to success, but all who are hasty surely head for poverty.",
+      "author": "King Solomon",
+      "category": "discipline",
+      "source": "Proverbs 21:5"
+    },
+    {
+      "id": 72,
+      "text": "Everything comes to him who hustles while he waits.",
+      "author": "Thomas Edison",
+      "category": "discipline",
+      "source": "Thomas Alva Edison: Sixty Years of an Inventor's Life (1908)"
+    },
+    {
+      "id": 73,
+      "text": "The reward for doing the assignment is immediately within you.",
+      "author": "Leo Tolstoy",
+      "category": "discipline",
+      "source": "Last Diaries (1979)"
+    },
+    {
+      "id": 74,
+      "text": "The lion who breaks the enemy's ranks is a minor hero compared to the lion who overcomes himself.",
+      "author": "Rumi",
+      "category": "discipline",
+      "source": "Masnavi"
+    },
+    {
+      "id": 75,
+      "text": "The man of virtue makes the difficulty to be overcome his first business, and success only a subsequent consideration.",
+      "author": "Confucius",
+      "category": "discipline",
+      "source": "The Analects, 6.20"
+    },
+    {
+      "id": 76,
+      "text": "What man actually needs is not a tensionless state but rather the striving and struggling for some goal worthy of him.",
+      "author": "Viktor Frankl",
+      "category": "discipline",
+      "source": "Man's Search for Meaning (1946)"
+    },
+    {
+      "id": 77,
+      "text": "In the long run, we shape our lives and we shape ourselves. The process never ends until we die. And the choices we make are ultimately our own responsibility.",
+      "author": "Eleanor Roosevelt",
+      "category": "discipline",
+      "source": "You Learn by Living (1960)"
+    },
+    {
+      "id": 78,
+      "text": "The will must be stronger than the skill.",
+      "author": "Muhammad Ali",
+      "category": "discipline",
+      "source": "Quoted in Talent Is Never Enough (2007)"
+    },
+    {
+      "id": 79,
+      "text": "To rank the effort above the prize may be called love.",
+      "author": "Confucius",
+      "category": "discipline",
+      "source": "The Analects, 6.20"
+    },
+    {
+      "id": 80,
+      "text": "Let the beauty of what you love be what you do.",
+      "author": "Rumi",
+      "category": "discipline",
+      "source": "Attributed Translations of Rumi"
+    },
+    {
+      "id": 81,
+      "text": "To have striven, to have made the effort, to have been true to certain ideals — this alone is worth the struggle.",
+      "author": "William Osler",
+      "category": "discipline",
+      "source": "Quoted in Wisdom for the Soul (2006)"
+    },
+    {
+      "id": 82,
+      "text": "The impediment to action advances action. What stands in the way becomes the way.",
+      "author": "Marcus Aurelius",
+      "category": "resilience",
+      "source": "Meditations, Book V, 20"
+    },
+    {
+      "id": 83,
+      "text": "Perseverance is not a long race; it is many short races one after another.",
+      "author": "Walter Elliott",
+      "category": "resilience",
+      "source": "The Spiritual Life (1918)"
+    },
+    {
+      "id": 84,
+      "text": "Perseverance is more prevailing than violence; and many things which cannot be overcome when they are together, yield themselves up when taken little by little.",
+      "author": "Plutarch",
+      "category": "resilience",
+      "source": "Parallel Lives, 'Sertorius'"
+    },
+    {
+      "id": 85,
+      "text": "It always seems impossible until it's done.",
+      "author": "Nelson Mandela",
+      "category": "resilience",
+      "source": "Long Walk to Freedom (1994)"
+    },
+    {
+      "id": 86,
+      "text": "I was taught that the way of progress was neither swift nor easy.",
+      "author": "Marie Curie",
+      "category": "resilience",
+      "source": "Pierre Curie (1923)"
+    },
+    {
+      "id": 87,
+      "text": "Life is not easy for any of us. But what of that? We must have perseverance and above all confidence in ourselves.",
+      "author": "Marie Curie",
+      "category": "resilience",
+      "source": "Madame Curie: A Biography (1937)"
+    },
+    {
+      "id": 88,
+      "text": "The strongest of all warriors are these two — Time and Patience.",
+      "author": "Leo Tolstoy",
+      "category": "resilience",
+      "source": "War and Peace (1869), Book X, Chapter 16"
+    },
+    {
+      "id": 89,
+      "text": "No thing great is created suddenly, any more than a bunch of grapes or a fig. Let it first blossom, then bear fruit, then ripen.",
+      "author": "Epictetus",
+      "category": "resilience",
+      "source": "Discourses, Book I, Chapter 15"
+    },
+    {
+      "id": 90,
+      "text": "It is difficulties that show what men are.",
+      "author": "Epictetus",
+      "category": "resilience",
+      "source": "Discourses, Book I, Chapter 24"
+    },
+    {
+      "id": 91,
+      "text": "Obstacles cannot crush me. Every obstacle yields to stern resolve.",
+      "author": "Leonardo da Vinci",
+      "category": "resilience",
+      "source": "Notebooks"
+    },
+    {
+      "id": 92,
+      "text": "With ordinary talent and extraordinary perseverance, all things are attainable.",
+      "author": "Thomas Buxton",
+      "category": "resilience",
+      "source": "Quoted in Frank Leslie's Sunday Magazine (1887)"
+    },
+    {
+      "id": 93,
+      "text": "Never give in — never, never, never, in nothing great or small, large or petty — never give in except to convictions of honour and good sense.",
+      "author": "Winston Churchill",
+      "category": "resilience",
+      "source": "Speech at Harrow School (October 29, 1941)"
+    },
+    {
+      "id": 94,
+      "text": "There is no failure except in no longer trying.",
+      "author": "Elbert Hubbard",
+      "category": "resilience",
+      "source": "The Note Book (1927)"
+    },
+    {
+      "id": 95,
+      "text": "We learn wisdom from failure much more than from success. We often discover what will do by finding out what will not do.",
+      "author": "Samuel Smiles",
+      "category": "resilience",
+      "source": "Self-Help (1859), Chapter XI"
+    },
+    {
+      "id": 96,
+      "text": "We may encounter many defeats, but we must not be defeated.",
+      "author": "Maya Angelou",
+      "category": "resilience",
+      "source": "Interviews and Writings"
+    },
+    {
+      "id": 97,
+      "text": "You may not control all the events that happen to you, but you can decide not to be reduced by them.",
+      "author": "Maya Angelou",
+      "category": "resilience",
+      "source": "Letter to My Daughter (2008)"
+    },
+    {
+      "id": 98,
+      "text": "There are no limits. There are plateaus, but you must not stay there, you must go beyond them.",
+      "author": "Bruce Lee",
+      "category": "resilience",
+      "source": "The Art of Expressing the Human Body (1998)"
+    },
+    {
+      "id": 99,
+      "text": "Don't fear failure. Not failure, but low aim, is the crime. In great attempts it is glorious even to fail.",
+      "author": "Bruce Lee",
+      "category": "resilience",
+      "source": "Striking Thoughts (2000)"
+    },
+    {
+      "id": 100,
+      "text": "I learned that courage was not the absence of fear, but the triumph over it.",
+      "author": "Nelson Mandela",
+      "category": "resilience",
+      "source": "Long Walk to Freedom (1995)"
+    },
+    {
+      "id": 101,
+      "text": "Difficulties break some men but make others.",
+      "author": "Nelson Mandela",
+      "category": "resilience",
+      "source": "Letter from Robben Island (1975)"
+    },
+    {
+      "id": 102,
+      "text": "I'm convinced that about half of what separates the successful entrepreneurs from the non-successful ones is pure perseverance.",
+      "author": "Steve Jobs",
+      "category": "resilience",
+      "source": "Smithsonian Institution Interview (1995)"
+    },
+    {
+      "id": 103,
+      "text": "Arise, awake, and stop not till the goal is reached.",
+      "author": "Swami Vivekananda",
+      "category": "resilience",
+      "source": "Complete Works of Swami Vivekananda (inspired by Katha Upanishad)"
+    },
+    {
+      "id": 104,
+      "text": "Take up an idea, devote yourself to it, struggle on in patience, and the sun will rise for you.",
+      "author": "Swami Vivekananda",
+      "category": "resilience",
+      "source": "Complete Works of Swami Vivekananda"
+    },
+    {
+      "id": 105,
+      "text": "It is the cheerful mind that is persevering. It is the strong mind that hews its way through a thousand difficulties.",
+      "author": "Swami Vivekananda",
+      "category": "resilience",
+      "source": "Complete Works of Swami Vivekananda"
+    },
+    {
+      "id": 106,
+      "text": "I prefer a dash of daring and persistence to perfection.",
+      "author": "A. P. J. Abdul Kalam",
+      "category": "resilience",
+      "source": "Wings of Fire (1999)"
+    },
+    {
+      "id": 107,
+      "text": "Have patience and endure; this unhappiness will one day be beneficial.",
+      "author": "Ovid",
+      "category": "resilience",
+      "source": "Amores, Book III, 11"
+    },
+    {
+      "id": 108,
+      "text": "He that can have patience, can have what he will.",
+      "author": "Benjamin Franklin",
+      "category": "resilience",
+      "source": "Poor Richard's Almanack (1736)"
+    },
+    {
+      "id": 109,
+      "text": "Patience and diligence, like faith, remove mountains.",
+      "author": "William Penn",
+      "category": "resilience",
+      "source": "Some Fruits of Solitude (1693)"
+    },
+    {
+      "id": 110,
+      "text": "Making progress is like miners' work: it doesn't advance as quickly as one should like, but faced with such a task, patience and faithfulness are essential.",
+      "author": "Vincent van Gogh",
+      "category": "resilience",
+      "source": "Letters of Vincent van Gogh"
+    },
+    {
+      "id": 111,
+      "text": "There is no road too long to the man who advances deliberately and without undue haste.",
+      "author": "Jean de La Bruyère",
+      "category": "resilience",
+      "source": "Les Caractères (1688)"
+    },
+    {
+      "id": 112,
+      "text": "Many of life's failures are people who did not realize how close they were to success when they gave up.",
+      "author": "Thomas Edison",
+      "category": "resilience",
+      "source": "Collected Quotations of Thomas Edison"
+    },
+    {
+      "id": 113,
+      "text": "Part of being optimistic is keeping one's head pointed toward the sun, one's feet moving forward.",
+      "author": "Nelson Mandela",
+      "category": "resilience",
+      "source": "Long Walk to Freedom (1995)"
+    },
+    {
+      "id": 114,
+      "text": "Although the world is full of suffering, it is full also of the overcoming of it.",
+      "author": "Helen Keller",
+      "category": "resilience",
+      "source": "Optimism (1903)"
+    },
+    {
+      "id": 115,
+      "text": "Character cannot be developed in ease and quiet. Only through experience of trial and suffering can the soul be strengthened, vision cleared, ambition inspired, and success achieved.",
+      "author": "Helen Keller",
+      "category": "resilience",
+      "source": "Helen Keller's Journal (1938)"
+    },
+    {
+      "id": 116,
+      "text": "Perseverance is a great element of success. If you only knock long enough and loud enough at the gate, you are sure to wake up somebody.",
+      "author": "Henry Wadsworth Longfellow",
+      "category": "resilience",
+      "source": "Final Memorials, Table-Talk (1887)"
+    },
+    {
+      "id": 117,
+      "text": "As we advance in life it becomes more and more difficult, but in fighting the difficulties the inmost strength of the heart is developed.",
+      "author": "Vincent van Gogh",
+      "category": "resilience",
+      "source": "Letter to Theo van Gogh (May 30, 1877)"
+    },
+    {
+      "id": 118,
+      "text": "All the performances of human art, at which we look with praise or wonder, are instances of the resistless force of perseverance.",
+      "author": "Samuel Johnson",
+      "category": "resilience",
+      "source": "The Rambler (1750)"
+    },
+    {
+      "id": 119,
+      "text": "If you are wholly perplexed and in straits, have patience, for patience is the key to joy.",
+      "author": "Rumi",
+      "category": "resilience",
+      "source": "Masnavi, Book I"
+    },
+    {
+      "id": 120,
+      "text": "Every misfortune is to be subdued by patience.",
+      "author": "Virgil",
+      "category": "resilience",
+      "source": "Aeneid, Book V"
+    },
+    {
+      "id": 121,
+      "text": "Persevere and preserve yourselves for better circumstances.",
+      "author": "Virgil",
+      "category": "resilience",
+      "source": "Aeneid, Book I, 207"
+    },
+    {
+      "id": 122,
+      "text": "It is hard! But what cannot be removed becomes lighter through patience.",
+      "author": "Horace",
+      "category": "resilience",
+      "source": "Odes, Book I, 24"
+    },
+    {
+      "id": 123,
+      "text": "How we spend our days is, of course, how we spend our lives.",
+      "author": "Annie Dillard",
+      "category": "time",
+      "source": "The Writing Life (1989)"
+    },
+    {
+      "id": 124,
+      "text": "A man who dares to waste one hour of time has not discovered the value of life.",
+      "author": "Charles Darwin",
+      "category": "time",
+      "source": "The Life and Letters of Charles Darwin"
+    },
+    {
+      "id": 125,
+      "text": "Lost time is never found again.",
+      "author": "Benjamin Franklin",
+      "category": "time",
+      "source": "Poor Richard's Almanack (1748)"
+    },
+    {
+      "id": 126,
+      "text": "Tomorrow's life is too late; live today.",
+      "author": "Martial",
+      "category": "time",
+      "source": "Epigrams, Book I, 15"
+    },
+    {
+      "id": 127,
+      "text": "Remember that man lives only in the present, in this fleeting instant; all the rest of his life is either past and gone, or not yet revealed.",
+      "author": "Marcus Aurelius",
+      "category": "time",
+      "source": "Meditations, Book III, 10"
+    },
+    {
+      "id": 128,
+      "text": "Time is a sort of river of passing events, and strong is its current.",
+      "author": "Marcus Aurelius",
+      "category": "time",
+      "source": "Meditations, Book IV, 43"
+    },
+    {
+      "id": 129,
+      "text": "The water you touch in a river is the last of that which has passed, and the first of that which is coming. Thus it is with time present.",
+      "author": "Leonardo da Vinci",
+      "category": "time",
+      "source": "Notebooks"
+    },
+    {
+      "id": 130,
+      "text": "Nothing valuable can be lost by taking time.",
+      "author": "Abraham Lincoln",
+      "category": "time",
+      "source": "First Inaugural Address (March 4, 1861)"
+    },
+    {
+      "id": 131,
+      "text": "Never let the future disturb you. You will meet it, if you have to, with the same weapons of reason which today arm you against the present.",
+      "author": "Marcus Aurelius",
+      "category": "time",
+      "source": "Meditations, Book VII, 8"
+    },
+    {
+      "id": 132,
+      "text": "We live in deeds, not years; in thoughts, not breaths; in feelings, not in figures on a dial.",
+      "author": "Philip James Bailey",
+      "category": "time",
+      "source": "Festus (1839)"
+    },
+    {
+      "id": 133,
+      "text": "The butterfly counts not months but moments, and has time enough.",
+      "author": "Rabindranath Tagore",
+      "category": "time",
+      "source": "Fireflies (1928)"
+    },
+    {
+      "id": 134,
+      "text": "You must drink quickly as from a rapid stream that will not always flow.",
+      "author": "Seneca the Younger",
+      "category": "time",
+      "source": "On the Shortness of Life"
+    },
+    {
+      "id": 135,
+      "text": "Today is only one day in all the days that will ever be. But what will happen in all the other days that ever come can depend on what you do today.",
+      "author": "Ernest Hemingway",
+      "category": "time",
+      "source": "For Whom the Bell Tolls (1940)"
+    },
+    {
+      "id": 136,
+      "text": "All great achievements require time.",
+      "author": "Maya Angelou",
+      "category": "time",
+      "source": "Attributed Writings and Interviews"
+    },
+    {
+      "id": 137,
+      "text": "Everything comes in time to him who knows how to wait.",
+      "author": "Leo Tolstoy",
+      "category": "time",
+      "source": "War and Peace (1869), Book X, Chapter 16"
+    },
+    {
+      "id": 138,
+      "text": "The finest workers in stone are not copper or steel tools, but the gentle touches of air and water working at their leisure with a liberal allowance of time.",
+      "author": "Henry David Thoreau",
+      "category": "time",
+      "source": "A Week on the Concord and Merrimack Rivers (1849)"
+    },
+    {
+      "id": 139,
+      "text": "Although life is a matter of indifference, the use which you make of it is not a matter of indifference.",
+      "author": "Epictetus",
+      "category": "time",
+      "source": "Discourses"
+    },
+    {
+      "id": 140,
+      "text": "Still achieving, still pursuing, learn to labor and to wait.",
+      "author": "Henry Wadsworth Longfellow",
+      "category": "time",
+      "source": "A Psalm of Life (1838)"
+    },
+    {
+      "id": 141,
+      "text": "What I cannot create, I do not understand.",
+      "author": "Richard Feynman",
+      "category": "learning",
+      "source": "Blackboard note at Caltech (1988)"
+    },
+    {
+      "id": 142,
+      "text": "In the fields of observation, chance favors only the prepared mind.",
+      "author": "Louis Pasteur",
+      "category": "learning",
+      "source": "Lecture at the University of Lille (December 7, 1854)"
+    },
+    {
+      "id": 143,
+      "text": "If I have done the public any service this way, it is due to nothing but industry and patient thought.",
+      "author": "Isaac Newton",
+      "category": "learning",
+      "source": "Letter to Richard Bentley (December 10, 1692)"
+    },
+    {
+      "id": 144,
+      "text": "I keep the subject constantly before me, and wait till the first dawnings open slowly, by little and little, into a full and clear light.",
+      "author": "Isaac Newton",
+      "category": "learning",
+      "source": "Four Letters to Richard Bentley (1756)"
+    },
+    {
+      "id": 145,
+      "text": "Be less curious about people and more curious about ideas.",
+      "author": "Marie Curie",
+      "category": "learning",
+      "source": "Madame Curie: A Biography (1937)"
+    },
+    {
+      "id": 146,
+      "text": "In life, there's nothing to be feared, everything is to be understood.",
+      "author": "Marie Curie",
+      "category": "learning",
+      "source": "Quoted in Our Precarious Habitat (2006)"
+    },
+    {
+      "id": 147,
+      "text": "Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world.",
+      "author": "Albert Einstein",
+      "category": "learning",
+      "source": "The Saturday Evening Post Interview (1929)"
+    },
+    {
+      "id": 148,
+      "text": "The value of a college education is not the learning of many facts but the training of the mind to think.",
+      "author": "Albert Einstein",
+      "category": "learning",
+      "source": "The New York Times (May 1921)"
+    },
+    {
+      "id": 149,
+      "text": "Iron rusts from disuse; stagnant water loses its purity and in cold weather becomes frozen; even so does inaction sap the vigor of the mind.",
+      "author": "Leonardo da Vinci",
+      "category": "learning",
+      "source": "Notebooks"
+    },
+    {
+      "id": 150,
+      "text": "Every great study is not only an end in itself, but also a means of creating and sustaining a lofty habit of mind.",
+      "author": "Bertrand Russell",
+      "category": "learning",
+      "source": "The Study of Mathematics (1902)"
+    },
+    {
+      "id": 151,
+      "text": "Reading maketh a full man, conference a ready man, and writing an exact man.",
+      "author": "Francis Bacon",
+      "category": "learning",
+      "source": "Essays, 'Of Studies' (1625)"
+    },
+    {
+      "id": 152,
+      "text": "Read not to contradict and confute, nor to believe and take for granted, nor to find talk and discourse, but to weigh and consider.",
+      "author": "Francis Bacon",
+      "category": "learning",
+      "source": "Essays, 'Of Studies' (1625)"
+    },
+    {
+      "id": 153,
+      "text": "If a man will begin with certainties, he shall end in doubts; but if he will be content to begin with doubts, he shall end in certainties.",
+      "author": "Francis Bacon",
+      "category": "learning",
+      "source": "The Advancement of Learning (1605)"
+    },
+    {
+      "id": 154,
+      "text": "Science is much more than a body of knowledge. It is a way of thinking.",
+      "author": "Carl Sagan",
+      "category": "learning",
+      "source": "The Skeptical Inquirer (1990)"
+    },
+    {
+      "id": 155,
+      "text": "All types of knowledge ultimately mean self-knowledge.",
+      "author": "Bruce Lee",
+      "category": "learning",
+      "source": "Tao of Jeet Kune Do (1975)"
+    },
+    {
+      "id": 156,
+      "text": "Thinking is a brain exercise — and no faculty grows save as it is exercised.",
+      "author": "Elbert Hubbard",
+      "category": "learning",
+      "source": "The Note Book (1927)"
+    },
+    {
+      "id": 157,
+      "text": "Life was meant to be lived, and curiosity must be kept alive.",
+      "author": "Eleanor Roosevelt",
+      "category": "learning",
+      "source": "The Autobiography of Eleanor Roosevelt (1961)"
+    },
+    {
+      "id": 158,
+      "text": "The truth may be puzzling. It may take some work to grapple with. It may be counterintuitive. But our preferences do not determine what's true.",
+      "author": "Carl Sagan",
+      "category": "learning",
+      "source": "Wonder and Skepticism (1995)"
+    },
+    {
+      "id": 159,
+      "text": "The most beautiful thing we can experience is the mysterious. It is the source of all true art and all science.",
+      "author": "Albert Einstein",
+      "category": "learning",
+      "source": "Living Philosophies (1931)"
+    },
+    {
+      "id": 160,
+      "text": "Without effort and change, human life cannot remain good.",
+      "author": "Bertrand Russell",
+      "category": "learning",
+      "source": "Political Ideals (1917)"
+    },
+    {
+      "id": 161,
+      "text": "A good head and a good heart are always a formidable combination.",
+      "author": "Nelson Mandela",
+      "category": "learning",
+      "source": "Long Walk to Freedom (1995)"
+    },
+    {
+      "id": 162,
+      "text": "When you first start off trying to solve a problem, the first solutions you come up with are very complex, and most people stop there. But if you keep going, and live with the problem and peel more layers of the onion off, you can often times arrive at some very elegant and simple solutions.",
+      "author": "Steve Jobs",
+      "category": "learning",
+      "source": "Interview on Problem Solving"
+    },
+    {
+      "id": 163,
+      "text": "Almost everything will work again if you unplug it for a few minutes, including you.",
+      "author": "Anne Lamott",
+      "category": "rest",
+      "source": "TED Talk: 12 Truths I Learned from Life and Writing (2017)"
+    },
+    {
+      "id": 164,
+      "text": "Rest is not idleness, and to lie sometimes on the grass under the trees on a summer's day, listening to the murmur of water, or watching the clouds float across the blue sky, is by no means waste of time.",
+      "author": "John Lubbock",
+      "category": "rest",
+      "source": "The Use of Life (1894)"
+    },
+    {
+      "id": 165,
+      "text": "As a well-spent day brings happy sleep, so a life well used brings happy death.",
+      "author": "Leonardo da Vinci",
+      "category": "rest",
+      "source": "Notebooks"
+    },
+    {
+      "id": 166,
+      "text": "Each morning sees some task begin, each evening sees it close; something attempted, something done, has earned a night's repose.",
+      "author": "Henry Wadsworth Longfellow",
+      "category": "rest",
+      "source": "The Village Blacksmith (1840)"
+    },
+    {
+      "id": 167,
+      "text": "Work first and then rest.",
+      "author": "John Ruskin",
+      "category": "rest",
+      "source": "The Seven Lamps of Architecture (1849)"
+    },
+    {
+      "id": 168,
+      "text": "When we have done our best, we should wait the result in peace.",
+      "author": "John Lubbock",
+      "category": "rest",
+      "source": "The Pleasures of Life (1887)"
+    },
+    {
+      "id": 169,
+      "text": "The calmer we are, the better for us and the more the amount of work we can do.",
+      "author": "Swami Vivekananda",
+      "category": "rest",
+      "source": "Complete Works of Swami Vivekananda"
+    },
+    {
+      "id": 170,
+      "text": "The best performances are accomplished when you are relaxed and free of doubt.",
+      "author": "A. P. J. Abdul Kalam",
+      "category": "rest",
+      "source": "Wings of Fire (1999)"
+    },
+    {
+      "id": 171,
+      "text": "It is not work that kills men; it is worry. Worry is rust upon the blade.",
+      "author": "Henry Ward Beecher",
+      "category": "rest",
+      "source": "The Teachers' Institute"
+    },
+    {
+      "id": 172,
+      "text": "How easy it is to repel and to wipe away every impression which is troublesome or unsuitable, and immediately to be in all tranquility.",
+      "author": "Marcus Aurelius",
+      "category": "rest",
+      "source": "Meditations, Book V, 2"
+    },
+    {
+      "id": 173,
+      "text": "I learned never to empty the well of my writing, but always to stop when there was still something there in the deep part of the well, and let it refill at night from the springs that fed it.",
+      "author": "Ernest Hemingway",
+      "category": "rest",
+      "source": "Quoted in Reporting by Lillian Ross (1964)"
+    },
+    {
+      "id": 174,
+      "text": "I have always believed that exercise is the key not only to physical health but to peace of mind.",
+      "author": "Nelson Mandela",
+      "category": "rest",
+      "source": "Long Walk to Freedom (1995)"
+    },
+    {
+      "id": 175,
+      "text": "A good martial artist does not become tense, but ready. Not thinking, yet not dreaming. Ready for whatever may come.",
+      "author": "Bruce Lee",
+      "category": "rest",
+      "source": "Enter the Dragon / Philosophy Notes"
+    },
+    {
+      "id": 176,
+      "text": "When you empty your mind, be that by breath, floatation, meditation, exercise… it works by allowing our brains to do some discharge of the junk and let us go back to work.",
+      "author": "Philip Muskin",
+      "category": "rest",
+      "source": "CBS News Interview (April 25, 2018)"
+    },
+    {
+      "id": 177,
+      "text": "Nothing can bring you peace but the triumph of principles.",
+      "author": "Ralph Waldo Emerson",
+      "category": "rest",
+      "source": "Essays: First Series, 'Self-Reliance' (1841)"
+    },
+    {
+      "id": 178,
+      "text": "Be not disturbed at trifles, or at accidents common or unavoidable.",
+      "author": "Benjamin Franklin",
+      "category": "rest",
+      "source": "Autobiography (1791), Thirteen Virtues: Tranquillity"
+    },
+    {
+      "id": 179,
+      "text": "Be quick, but don't hurry.",
+      "author": "John Wooden",
+      "category": "rest",
+      "source": "Wooden: A Lifetime of Observations and Reflections (1997)"
+    },
+    {
+      "id": 180,
+      "text": "You must lay aside the burdens of the mind; until you do this, no place will satisfy you.",
+      "author": "Seneca the Younger",
+      "category": "rest",
+      "source": "Moral Letters to Lucilius, Letter XXVIII"
+    },
+    {
+      "id": 181,
+      "text": "Do not anticipate trouble, or worry about what may never happen. Keep in the sunlight.",
+      "author": "Benjamin Franklin",
+      "category": "rest",
+      "source": "Dictionary of Thoughts (1908)"
+    },
+    {
+      "id": 182,
+      "text": "Patience can't be acquired overnight. It's just like building up a muscle. Every day you need to work on it.",
+      "author": "Eknath Easwaran",
+      "category": "rest",
+      "source": "Your Life Is Your Message (1992)"
+    }
+  ]
+}

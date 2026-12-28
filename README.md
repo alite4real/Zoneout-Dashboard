@@ -10,6 +10,9 @@ Designed with **three selectable themes**—**Slate** (muted dark charcoal), **H
 
 ## Features
 
+- **Motivational Quote Carousel**
+  - Displays 182 verified quotes (across `start`, `focus`, `discipline`, `resilience`, `time`, `learning`, and `rest`) right below the branding header in **Playfair Display**.
+  - Rotates automatically every 30 seconds with a subtle progress hairline, smooth fade transition, and **Previous / Pause / Next** controls.
 - **Customizable Pomodoro Timer**
   - Switch between **Focus**, **Short Break**, and **Long Break** modes.
   - Edit and save custom durations (in minutes).
@@ -72,10 +75,13 @@ zoneout-dashboard/
     ├── App.jsx
     ├── components/
     │   ├── Header.jsx
+    │   ├── QuoteCarousel.jsx
     │   ├── PomodoroTimer.jsx
     │   ├── TaskChecklist.jsx
     │   ├── Scratchpad.jsx
     │   └── StreakCounter.jsx
+    ├── data/
+    │   └── quotes.json
     ├── hooks/
     │   └── useLocalStorage.js
     └── utils/
