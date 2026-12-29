@@ -1,65 +1,108 @@
-import { Moon, Sun, Flame } from 'lucide-react';
-import { getReadableToday } from '../utils/date';
+import { Play, Pause } from 'lucide-react';
 
-const THEMES = [
-  { id: 'slate', label: 'Slate', icon: Moon, iconClass: '' },
-  { id: 'honey', label: 'Honey', icon: Sun, iconClass: 'text-[var(--accent-streak)]' },
-  { id: 'amber', label: 'Amber', icon: Flame, iconClass: 'text-[var(--accent-focus)]' },
+const NAV_MODES = [
+  { id: 'focus', label: 'Focus' },
+  { id: 'shortBreak', label: 'Short' },
+  { id: 'longBreak', label: 'Long' },
 ];
 
 /**
- * Top bar displaying the Zoneout Dashboard logo, tagline, today's date,
- * and the 3-way theme switcher (Slate / Honey / Amber).
+ * Detached floating pill navbar styled in Warm Cream with a muted stone
+ * segmented switcher and Soft Lavender primary CTA.
  */
-export default function Header({ theme, onChangeTheme }) {
-  const todayLabel = getReadableToday();
-  const activeTheme = theme === 'honey' || theme === 'amber' ? theme : 'slate';
+export default function Header({
+  timerMode,
+  isTimerRunning,
+  onSelectMode,
+  onToggleTimer,
+}) {
+  const handleCtaClick = () => {
+    onToggleTimer();
+    const el = document.getElementById('focus');
+    if (el && !isTimerRunning) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
-    <header className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-col gap-1">
-        <img
-          src="/logo.png"
-          alt="Zoneout Dashboard"
-          className="brand-logo h-11 w-auto self-start object-contain transition-[filter] duration-200 sm:h-13"
-        />
-        <p className="text-xs text-[var(--text-secondary)] sm:text-sm">
-          A quiet space for steady focus. Saved locally in your browser.
-        </p>
-      </div>
+    <div className="sticky top-3 z-40 px-4 pt-3 sm:top-4 sm:px-6 sm:pt-4">
+      <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-cream)]/95 px-4 py-2.5 shadow-[var(--shadow-nav)] sm:flex-nowrap sm:gap-4 sm:px-5">
+        {/* Brand logo */}
+        <a
+          href="#top"
+          aria-label="Zoneout Dashboard home"
+          className="flex shrink-0 items-center"
+        >
+          <img
+            src="/logo.png"
+            alt="Zoneout Dashboard"
+            className="brand-logo h-8 w-auto object-contain sm:h-9"
+          />
+        </a>
 
-      {/* Right side: Date + 3-way theme switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:justify-end sm:gap-3">
-        <p className="text-xs font-medium tracking-wide text-[var(--text-secondary)] sm:text-sm">
-          {todayLabel}
-        </p>
+        {/* Clean anchor links (desktop) */}
+        <nav
+          aria-label="Dashboard sections"
+          className="hidden items-center gap-5 text-[14px] font-medium text-[var(--ink-dark-secondary)] md:flex"
+        >
+          <a href="#focus" className="transition-colors hover:text-[var(--ink-dark)]">
+            Focus
+          </a>
+          <a href="#workspace" className="transition-colors hover:text-[var(--ink-dark)]">
+            Tasks
+          </a>
+          <a href="#notes" className="transition-colors hover:text-[var(--ink-dark)]">
+            Notes
+          </a>
+        </nav>
 
+        {/* Primary Soft Lavender CTA */}
+        <div className="flex items-center gap-2 sm:order-last">
+          <button
+            type="button"
+            onClick={handleCtaClick}
+            className="btn-lavender flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold whitespace-nowrap"
+          >
+            {isTimerRunning ? (
+              <>
+                <Pause className="h-3.5 w-3.5" strokeWidth={2.2} />
+                <span>Pause</span>
+              </>
+            ) : (
+              <>
+                <Play className="h-3.5 w-3.5" strokeWidth={2.2} />
+                <span>Start Focus</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Segmented pill switcher for timer modes */}
         <div
           role="group"
-          aria-label="Choose dashboard theme"
-          className="inline-flex items-center gap-0.5 rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] p-1 transition-colors"
+          aria-label="Quick timer mode switcher"
+          className="flex w-full items-center rounded-full bg-[var(--surface-stone)] p-1 sm:w-auto"
         >
-          {THEMES.map(({ id, label, icon: Icon, iconClass }) => {
-            const isActive = activeTheme === id;
+          {NAV_MODES.map(({ id, label }) => {
+            const isActive = timerMode === id;
             return (
               <button
                 key={id}
                 type="button"
-                onClick={() => onChangeTheme(id)}
+                onClick={() => onSelectMode(id)}
                 aria-pressed={isActive}
-                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`flex-1 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-all sm:flex-none ${
                   isActive
-                    ? 'bg-[var(--bg-active-tab)] text-[var(--text-primary)] shadow-xs'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-hover)]'
+                    ? 'bg-white text-[var(--ink-dark)] shadow-xs'
+                    : 'text-[var(--ink-dark-secondary)] hover:text-[var(--ink-dark)]'
                 }`}
               >
-                <Icon className={`h-3.5 w-3.5 ${iconClass}`} strokeWidth={1.8} />
-                <span>{label}</span>
+                {label}
               </button>
             );
           })}
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
   );
 }

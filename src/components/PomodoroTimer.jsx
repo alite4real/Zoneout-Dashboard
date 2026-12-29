@@ -13,9 +13,9 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 import { playSoftChime, playClick } from '../utils/sound';
 
 const MODES = [
-  { id: 'focus', label: 'Focus', defaultMinutes: 25, accent: 'var(--accent-focus)' },
-  { id: 'shortBreak', label: 'Short Break', defaultMinutes: 5, accent: 'var(--accent-break)' },
-  { id: 'longBreak', label: 'Long Break', defaultMinutes: 15, accent: 'var(--accent-long)' },
+  { id: 'focus', label: 'Focus', defaultMinutes: 25, accent: '#EEDBFF' },
+  { id: 'shortBreak', label: 'Short Break', defaultMinutes: 5, accent: '#FF9F43' },
+  { id: 'longBreak', label: 'Long Break', defaultMinutes: 15, accent: '#D8E7E1' },
 ];
 
 function formatClock(totalSeconds) {
@@ -26,8 +26,8 @@ function formatClock(totalSeconds) {
 }
 
 /**
- * Customizable Pomodoro timer with Focus / Short Break / Long Break modes,
- * editable durations & active countdown saved to localStorage.
+ * Translucent-bordered Pomodoro Timer bento card rendered on the
+ * Deep Forest Green sheet. All state persists cleanly in localStorage.
  */
 export default function PomodoroTimer({
   settings,
@@ -36,6 +36,8 @@ export default function PomodoroTimer({
   todaySessions,
   soundEnabled,
   onToggleSound,
+  onTimerSync,
+  controlRef,
 }) {
   const [savedState, setSavedState] = useLocalStorage('zoneout:timer-state', () => ({
     mode: 'focus',
@@ -70,7 +72,6 @@ export default function PomodoroTimer({
       : ''
   );
 
-  // Target timestamp avoids timer drift when the browser tab is in the background.
   const endTimeRef = useRef(
     savedState.isRunning && savedState.endTime && savedState.endTime > Date.now()
       ? savedState.endTime
@@ -82,6 +83,11 @@ export default function PomodoroTimer({
   const activeMode = MODES.find((m) => m.id === mode) || MODES[0];
   const totalSeconds = Math.max(1, (settings[mode] || activeMode.defaultMinutes) * 60);
   const progress = Math.min(1, Math.max(0, 1 - secondsLeft / totalSeconds));
+
+  // Sync mode & running state upward so the floating navbar stays in sync.
+  useEffect(() => {
+    onTimerSync?.({ mode, isRunning });
+  }, [mode, isRunning, onTimerSync]);
 
   // If a running focus timer expired while the page was closed/reloading, log it once.
   useEffect(() => {
@@ -106,7 +112,6 @@ export default function PomodoroTimer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Draft values for the Customize form so typing feels smooth.
   const [draft, setDraft] = useState({
     focus: String(settings.focus),
     shortBreak: String(settings.shortBreak),
@@ -133,13 +138,13 @@ export default function PomodoroTimer({
     };
   }, [isRunning, secondsLeft, activeMode.label]);
 
-  // Keep latest sound preference & toggle handler in refs to avoid restarting effects.
   const soundEnabledRef = useRef(soundEnabled);
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
 
   const toggleRunRef = useRef(null);
+  const modeChangeRef = useRef(null);
 
   // Core countdown interval.
   useEffect(() => {
@@ -153,7 +158,6 @@ export default function PomodoroTimer({
       endTimeRef.current = Date.now() + secondsLeft * 1000;
     }
 
-    // Save the active target timestamp so refreshing resumes smoothly.
     setSavedState({
       mode,
       secondsLeft,
@@ -240,6 +244,16 @@ export default function PomodoroTimer({
   };
 
   toggleRunRef.current = handleToggleRun;
+  modeChangeRef.current = handleModeChange;
+
+  // Expose lightweight imperative triggers for the floating navbar controls.
+  useEffect(() => {
+    if (!controlRef) return;
+    controlRef.current = {
+      toggle: () => toggleRunRef.current?.(),
+      selectMode: (nextMode) => modeChangeRef.current?.(nextMode),
+    };
+  }, [controlRef]);
 
   // Spacebar shortcut to start/pause/resume when not typing or focused on a control.
   useEffect(() => {
@@ -316,37 +330,35 @@ export default function PomodoroTimer({
   };
 
   // SVG progress ring geometry.
-  const radius = 92;
+  const radius = 94;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference * (1 - progress);
 
   return (
-    <section className="flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 transition-colors sm:p-6">
-      {/* Top row: heading + quick actions */}
-      <div className="mb-5 flex items-center justify-between gap-2">
+    <section className="flex h-full flex-col rounded-[28px] border border-[var(--border-forest)] bg-[var(--surface-forest-card)] p-6 text-[var(--ink-light)] sm:rounded-[32px] sm:p-9">
+      {/* Top row: eyebrow + quick actions */}
+      <div className="mb-6 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-medium tracking-wide text-[var(--text-primary)]">
-            Pomodoro Timer
-          </h2>
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="eyebrow text-[var(--ink-light-muted)]">Focus Timer</p>
+          <p className="mt-1.5 text-[14px] text-[var(--ink-light-secondary)]">
             {todaySessions === 1
               ? '1 focus session finished today'
               : `${todaySessions} focus sessions finished today`}
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onToggleSound}
             title={soundEnabled ? 'Mute sounds & chime' : 'Enable sounds & chime'}
             aria-label={soundEnabled ? 'Mute sounds & chime' : 'Enable sounds & chime'}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-control)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-forest)] bg-[var(--surface-forest-inset)] text-[var(--ink-light)] transition-colors hover:border-[var(--border-forest-strong)]"
           >
             {soundEnabled ? (
-              <Volume2 className="h-4 w-4" strokeWidth={1.75} />
+              <Volume2 className="h-4 w-4" strokeWidth={1.8} />
             ) : (
-              <VolumeX className="h-4 w-4" strokeWidth={1.75} />
+              <VolumeX className="h-4 w-4" strokeWidth={1.8} />
             )}
           </button>
 
@@ -358,20 +370,20 @@ export default function PomodoroTimer({
             }}
             title="Customize timer durations"
             aria-label="Customize timer durations"
-            className={`flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+            className={`flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors ${
               showSettings
-                ? 'border-[var(--accent-focus-border)] bg-[var(--accent-focus-soft-alt)] text-[var(--accent-focus-text)]'
-                : 'border-[var(--border)] bg-[var(--bg-control)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]'
+                ? 'border-[var(--ink-dark)] bg-[var(--surface-lavender)] text-[var(--ink-dark)]'
+                : 'border-[var(--border-forest)] bg-[var(--surface-forest-inset)] text-[var(--ink-light)] hover:border-[var(--border-forest-strong)]'
             }`}
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.8} />
             <span className="hidden sm:inline">Customize</span>
           </button>
         </div>
       </div>
 
-      {/* Mode switcher */}
-      <div className="mx-auto mb-6 flex w-full max-w-sm rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] p-1 transition-colors">
+      {/* Rounded-full mode switcher */}
+      <div className="mx-auto mb-7 flex w-full max-w-sm rounded-full border border-[var(--border-forest)] bg-[rgba(0,0,0,0.18)] p-1">
         {MODES.map((item) => {
           const isActive = item.id === mode;
           return (
@@ -379,10 +391,10 @@ export default function PomodoroTimer({
               key={item.id}
               type="button"
               onClick={() => handleModeChange(item.id)}
-              className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:text-[13px] ${
+              className={`flex-1 rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:text-[13px] ${
                 isActive
-                  ? 'bg-[var(--bg-active-tab)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-hover)]'
+                  ? 'bg-[var(--surface-cream)] text-[var(--ink-dark)]'
+                  : 'text-[var(--ink-light-secondary)] hover:text-[var(--ink-light)]'
               }`}
             >
               {item.label}
@@ -391,20 +403,20 @@ export default function PomodoroTimer({
         })}
       </div>
 
-      {/* Circular countdown */}
-      <div className="relative mx-auto mb-6 flex h-52 w-52 items-center justify-center sm:h-56 sm:w-56">
-        <svg className="h-full w-full -rotate-90" viewBox="0 0 212 212">
+      {/* Circular countdown with oversized Newsreader serif clock */}
+      <div className="relative mx-auto mb-7 flex h-56 w-56 items-center justify-center sm:h-60 sm:w-60">
+        <svg className="h-full w-full -rotate-90" viewBox="0 0 216 216">
           <circle
-            cx="106"
-            cy="106"
+            cx="108"
+            cy="108"
             r={radius}
             fill="none"
-            stroke="var(--ring-track)"
+            stroke="rgba(253,253,244,0.16)"
             strokeWidth="6"
           />
           <circle
-            cx="106"
-            cy="106"
+            cx="108"
+            cy="108"
             r={radius}
             fill="none"
             stroke={activeMode.accent}
@@ -417,31 +429,31 @@ export default function PomodoroTimer({
         </svg>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-4xl font-medium tracking-tight text-[var(--text-primary)] tabular-nums sm:text-5xl">
+          <span className="font-editorial text-[52px] leading-none font-normal tracking-[-0.02em] text-[var(--ink-light)] tabular-nums sm:text-[62px]">
             {formatClock(secondsLeft)}
           </span>
-          <span className="mt-1.5 text-xs tracking-wide text-[var(--text-secondary)]">
-            {isRunning ? `${activeMode.label} in progress` : activeMode.label}
+          <span className="eyebrow mt-2 text-[var(--ink-light-secondary)]">
+            {isRunning ? `${activeMode.label} active` : activeMode.label}
           </span>
         </div>
       </div>
 
-      {/* Primary controls */}
+      {/* Primary Soft Lavender CTA + Reset */}
       <div className="flex items-center justify-center gap-3">
         <button
           type="button"
           onClick={handleToggleRun}
-          className="flex h-11 min-w-[136px] items-center justify-center gap-2 rounded-xl border border-[var(--accent-focus-border)] bg-[var(--accent-focus-soft)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--accent-focus-hover)]"
+          className="btn-lavender flex h-12 min-w-[152px] items-center justify-center gap-2 rounded-2xl px-6 text-[15px] font-semibold"
         >
           {isRunning ? (
             <>
-              <Pause className="h-4 w-4" strokeWidth={1.9} />
+              <Pause className="h-4 w-4" strokeWidth={2.1} />
               Pause
             </>
           ) : (
             <>
-              <Play className="h-4 w-4" strokeWidth={1.9} />
-              {secondsLeft < totalSeconds && secondsLeft > 0 ? 'Resume' : 'Start'}
+              <Play className="h-4 w-4" strokeWidth={2.1} />
+              {secondsLeft < totalSeconds && secondsLeft > 0 ? 'Resume' : 'Start Focus'}
             </>
           )}
         </button>
@@ -451,16 +463,16 @@ export default function PomodoroTimer({
           onClick={handleReset}
           title="Reset timer"
           aria-label="Reset timer"
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-control)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+          className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border-forest)] bg-[var(--surface-forest-inset)] text-[var(--ink-light)] transition-colors hover:border-[var(--border-forest-strong)]"
         >
-          <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
+          <RotateCcw className="h-4 w-4" strokeWidth={1.85} />
         </button>
       </div>
 
       {/* Quiet keyboard shortcut hint (desktop) */}
-      <p className="mt-3 hidden text-center text-[11px] text-[var(--text-muted)] sm:block">
+      <p className="mt-3.5 hidden text-center text-xs text-[var(--ink-light-secondary)] sm:block">
         Press{' '}
-        <kbd className="rounded border border-[var(--border)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-sans text-[10px] text-[var(--text-secondary)]">
+        <kbd className="rounded-md border border-[var(--border-forest)] bg-[rgba(0,0,0,0.18)] px-1.5 py-0.5 font-sans text-[11px] text-[var(--ink-light)]">
           Space
         </kbd>{' '}
         to {isRunning ? 'pause' : secondsLeft < totalSeconds && secondsLeft > 0 ? 'resume' : 'start'}
@@ -468,16 +480,16 @@ export default function PomodoroTimer({
 
       {/* Gentle session-complete notice */}
       {notice && (
-        <div className="mt-5 flex items-center justify-between gap-2 rounded-xl border border-[var(--accent-focus-border)] bg-[var(--accent-focus-soft-alt)] px-3.5 py-2.5 text-xs text-[var(--accent-focus-text)]">
+        <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl border border-[var(--ink-dark)] bg-[var(--surface-lavender)] px-4 py-3 text-xs font-medium text-[var(--ink-dark)]">
           <span className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent-focus)]" />
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
             {notice}
           </span>
           <button
             type="button"
             onClick={() => setNotice('')}
             aria-label="Dismiss notification"
-            className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="text-[var(--ink-dark-secondary)] hover:text-[var(--ink-dark)]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -488,13 +500,13 @@ export default function PomodoroTimer({
       {showSettings && (
         <form
           onSubmit={handleSaveSettings}
-          className="mt-5 rounded-xl border border-[var(--border)] bg-[var(--bg-inset)] p-4 transition-colors"
+          className="mt-6 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--surface-cream)] p-5 text-[var(--ink-dark)]"
         >
-          <p className="mb-3 text-xs font-medium text-[var(--text-secondary)]">
+          <p className="eyebrow mb-3 text-[var(--ink-dark-muted)]">
             Customize durations (minutes)
           </p>
           <div className="grid grid-cols-3 gap-3">
-            <label className="flex flex-col gap-1.5 text-xs text-[var(--text-secondary)]">
+            <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--ink-dark-secondary)]">
               <span>Focus</span>
               <input
                 type="number"
@@ -502,10 +514,10 @@ export default function PomodoroTimer({
                 max="180"
                 value={draft.focus}
                 onChange={(e) => setDraft((d) => ({ ...d, focus: e.target.value }))}
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-2 text-sm text-[var(--text-primary)] tabular-nums focus:border-[var(--accent-focus-border-strong)] focus:outline-none"
+                className="rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm font-medium text-[var(--ink-dark)] tabular-nums focus:border-[var(--ink-dark)] focus:outline-none"
               />
             </label>
-            <label className="flex flex-col gap-1.5 text-xs text-[var(--text-secondary)]">
+            <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--ink-dark-secondary)]">
               <span>Short</span>
               <input
                 type="number"
@@ -513,10 +525,10 @@ export default function PomodoroTimer({
                 max="60"
                 value={draft.shortBreak}
                 onChange={(e) => setDraft((d) => ({ ...d, shortBreak: e.target.value }))}
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-2 text-sm text-[var(--text-primary)] tabular-nums focus:border-[var(--accent-focus-border-strong)] focus:outline-none"
+                className="rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm font-medium text-[var(--ink-dark)] tabular-nums focus:border-[var(--ink-dark)] focus:outline-none"
               />
             </label>
-            <label className="flex flex-col gap-1.5 text-xs text-[var(--text-secondary)]">
+            <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--ink-dark-secondary)]">
               <span>Long</span>
               <input
                 type="number"
@@ -524,21 +536,21 @@ export default function PomodoroTimer({
                 max="90"
                 value={draft.longBreak}
                 onChange={(e) => setDraft((d) => ({ ...d, longBreak: e.target.value }))}
-                className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-2 text-sm text-[var(--text-primary)] tabular-nums focus:border-[var(--accent-focus-border-strong)] focus:outline-none"
+                className="rounded-xl border border-[var(--border-subtle)] bg-white px-3 py-2 text-sm font-medium text-[var(--ink-dark)] tabular-nums focus:border-[var(--ink-dark)] focus:outline-none"
               />
             </label>
           </div>
-          <div className="mt-3.5 flex justify-end gap-2">
+          <div className="mt-4 flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowSettings(false)}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-body)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+              className="rounded-xl border border-[var(--border-subtle)] bg-white px-3.5 py-1.5 text-xs font-medium text-[var(--ink-dark)] transition-colors hover:border-[var(--ink-dark)]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg border border-[var(--accent-focus-border)] bg-[var(--accent-focus-soft)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--accent-focus-hover)]"
+              className="btn-lavender rounded-xl px-4 py-1.5 text-xs font-semibold"
             >
               Save lengths
             </button>

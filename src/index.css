@@ -1,228 +1,173 @@
 @import "tailwindcss";
 
-/* Default theme: Slate (calm muted dark mode) */
-:root,
-[data-theme="slate"] {
-  color-scheme: dark;
-
-  --bg-page: #0e1116;
-  --bg-card: #141921;
-  --bg-inset: #0f1319;
-  --bg-inset-soft: rgba(15, 19, 25, 0.6);
-  --bg-control: #1a202b;
-  --bg-control-hover: #1e242e;
-  --bg-active-tab: #1c2330;
-
-  --border: #242c38;
-  --border-hover: #323d4e;
-  --border-subtle-hover: #2e3847;
-  --border-today: #3a4658;
-  --border-checkbox: #333e4f;
-
-  --text-primary: #e4e9ef;
-  --text-body: #d8dfe7;
-  --text-secondary: #8c97a8;
-  --text-hover: #aab4c3;
-  --text-muted: #647082;
-  --text-subtle: #5d6879;
-  --text-placeholder: #6b788b;
-  --text-faint: #6f7c90;
-  --text-disabled: #4e596a;
-  --text-trash: #7c8899;
-
-  --accent-focus: #7da39b;
-  --accent-focus-soft: rgba(125, 163, 155, 0.14);
-  --accent-focus-soft-alt: rgba(125, 163, 155, 0.1);
-  --accent-focus-hover: rgba(125, 163, 155, 0.25);
-  --accent-focus-border: rgba(125, 163, 155, 0.35);
-  --accent-focus-border-strong: rgba(125, 163, 155, 0.55);
-  --accent-focus-text: #d6e4e0;
-
-  --accent-break: #c2a57a;
-  --accent-long: #8fa3b8;
-
-  --accent-streak: #c2a57a;
-  --accent-streak-soft: rgba(194, 165, 122, 0.14);
-  --accent-streak-border: rgba(194, 165, 122, 0.38);
-  --accent-streak-text: #e6d5b8;
-
-  --danger: #b87e7e;
-  --danger-soft: rgba(184, 126, 126, 0.15);
-  --danger-border: rgba(184, 126, 126, 0.45);
-  --danger-text: #d9b2b2;
-
-  --ring-track: #1e2531;
-  --selection-bg: rgba(125, 163, 155, 0.3);
-  --selection-text: #f0f4f8;
-
-  --scroll-thumb: #272e3a;
-  --scroll-thumb-hover: #353f4e;
-}
-
-/* Second theme: Honey (warm cozy butter-paper light yellow) */
-[data-theme="honey"] {
+/* Editorial-modern semantic design tokens */
+:root {
   color-scheme: light;
 
-  --bg-page: #faf3db;
-  --bg-card: #fffbef;
-  --bg-inset: #f4eac7;
-  --bg-inset-soft: rgba(244, 234, 199, 0.65);
-  --bg-control: #f2e5ba;
-  --bg-control-hover: #ead9a3;
-  --bg-active-tab: #fffdf5;
+  /* Core brand surfaces & inks */
+  --surface-cream: #fdfdf4;
+  --surface-cream-soft: #f5f5ea;
+  --surface-charcoal: #141414;
+  --surface-forest: #064a3e;
+  --surface-forest-card: rgba(253, 253, 244, 0.08);
+  --surface-forest-inset: rgba(253, 253, 244, 0.12);
+  --surface-lavender: #eedbff;
+  --surface-lavender-hover: #e3c6ff;
+  --surface-amber: #ff9f43;
+  --surface-amber-inset: #fff8ed;
+  --surface-stone: #e6e6dc;
 
-  --border: #e3d29b;
-  --border-hover: #cfb974;
-  --border-subtle-hover: #d8c484;
-  --border-today: #be9d47;
-  --border-checkbox: #c2ac6b;
+  /* Inks */
+  --ink-dark: #141414;
+  --ink-dark-secondary: #4a4a42;
+  --ink-dark-muted: #5c5c52;
+  --ink-light: #fdfdf4;
+  --ink-light-secondary: #d8e7e1;
+  --ink-light-muted: #c2d6ce;
+  --ink-charcoal-secondary: #d4d4ca;
 
-  --text-primary: #302815;
-  --text-body: #3e341d;
-  --text-secondary: #635535;
-  --text-hover: #473b21;
-  --text-muted: #7e6e4a;
-  --text-subtle: #8c7b55;
-  --text-placeholder: #998862;
-  --text-faint: #8f7e58;
-  --text-disabled: #aba081;
-  --text-trash: #7a6a47;
+  /* Borders */
+  --border-subtle: rgba(20, 20, 20, 0.12);
+  --border-strong: #141414;
+  --border-forest: rgba(253, 253, 244, 0.18);
+  --border-forest-strong: rgba(253, 253, 244, 0.34);
 
-  --accent-focus: #b37d14;
-  --accent-focus-soft: rgba(212, 160, 40, 0.18);
-  --accent-focus-soft-alt: rgba(212, 160, 40, 0.13);
-  --accent-focus-hover: rgba(212, 160, 40, 0.28);
-  --accent-focus-border: rgba(179, 125, 20, 0.42);
-  --accent-focus-border-strong: rgba(179, 125, 20, 0.6);
-  --accent-focus-text: #4a3408;
+  /* Typography */
+  --font-serif: "Newsreader", "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
 
-  --accent-break: #9a6e1c;
-  --accent-long: #7f734a;
+  /* Semantic danger */
+  --danger-ink: #8f2d27;
+  --danger-bg: rgba(164, 52, 44, 0.1);
+  --danger-border: rgba(164, 52, 44, 0.35);
 
-  --accent-streak: #b87e0e;
-  --accent-streak-soft: rgba(224, 172, 42, 0.22);
-  --accent-streak-border: rgba(184, 126, 14, 0.46);
-  --accent-streak-text: #593c06;
-
-  --danger: #a64b42;
-  --danger-soft: rgba(166, 75, 66, 0.12);
-  --danger-border: rgba(166, 75, 66, 0.38);
-  --danger-text: #7c2e26;
-
-  --ring-track: #ecdfaf;
-  --selection-bg: rgba(217, 167, 45, 0.28);
-  --selection-text: #2a210f;
-
-  --scroll-thumb: #dfd09d;
-  --scroll-thumb-hover: #cbb777;
-}
-
-/* Third theme: Amber (deep black + warm yellow + amber) */
-[data-theme="amber"] {
-  color-scheme: dark;
-
-  --bg-page: #0b0906;
-  --bg-card: #14100a;
-  --bg-inset: #0e0b07;
-  --bg-inset-soft: rgba(14, 11, 7, 0.72);
-  --bg-control: #1d170d;
-  --bg-control-hover: #261e11;
-  --bg-active-tab: #291f10;
-
-  --border: #2e2414;
-  --border-hover: #4a391b;
-  --border-subtle-hover: #3c2e17;
-  --border-today: #96701e;
-  --border-checkbox: #52401f;
-
-  --text-primary: #f8eed4;
-  --text-body: #e8dbb8;
-  --text-secondary: #bba878;
-  --text-hover: #e0ce9c;
-  --text-muted: #968255;
-  --text-subtle: #827046;
-  --text-placeholder: #8a774e;
-  --text-faint: #8c784f;
-  --text-disabled: #5e5033;
-  --text-trash: #a89364;
-
-  --accent-focus: #f2b629;
-  --accent-focus-soft: rgba(242, 182, 41, 0.14);
-  --accent-focus-soft-alt: rgba(242, 182, 41, 0.1);
-  --accent-focus-hover: rgba(242, 182, 41, 0.24);
-  --accent-focus-border: rgba(242, 182, 41, 0.42);
-  --accent-focus-border-strong: rgba(242, 182, 41, 0.7);
-  --accent-focus-text: #fbe6ad;
-
-  --accent-break: #d98a1c;
-  --accent-long: #b89c61;
-
-  --accent-streak: #f5b826;
-  --accent-streak-soft: rgba(245, 184, 38, 0.16);
-  --accent-streak-border: rgba(245, 184, 38, 0.46);
-  --accent-streak-text: #fce7ad;
-
-  --danger: #d47a6a;
-  --danger-soft: rgba(212, 122, 106, 0.15);
-  --danger-border: rgba(212, 122, 106, 0.45);
-  --danger-text: #ebc2b8;
-
-  --ring-track: #261e11;
-  --selection-bg: rgba(242, 182, 41, 0.28);
-  --selection-text: #fff6dc;
-
-  --scroll-thumb: #382c17;
-  --scroll-thumb-hover: #52401f;
-}
-
-/* Keep the golden wordmark logo crisp and readable on the light Honey theme */
-[data-theme="honey"] .brand-logo {
-  filter: brightness(0.72) saturate(1.22) contrast(1.06);
+  /* Shadows */
+  --shadow-nav: 0 10px 30px -14px rgba(20, 20, 20, 0.18), 0 2px 6px -2px rgba(20, 20, 20, 0.06);
+  --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, 0.32);
 }
 
 @layer base {
-  html,
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-cream);
+  }
+
   body {
-    background-color: var(--bg-page);
-    color: var(--text-primary);
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-      Roboto, "Helvetica Neue", Arial, sans-serif;
-    transition: background-color 200ms ease, color 200ms ease;
+    background-color: var(--surface-cream);
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
   }
 
   ::selection {
-    background-color: var(--selection-bg);
-    color: var(--selection-text);
+    background-color: var(--surface-lavender);
+    color: var(--ink-dark);
   }
 
-  /* Clean keyboard focus ring without lingering outlines after mouse/tap clicks */
-  button:focus:not(:focus-visible) {
+  /* Clean keyboard focus rings without lingering outlines after mouse/tap clicks */
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
     outline: none;
   }
 
-  button:focus-visible {
-    outline: 2px solid var(--accent-focus-border-strong);
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ink-dark);
     outline-offset: 2px;
   }
 }
 
-/* Subtle custom scrollbar matching the active theme */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Editorial font utility classes */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+.font-ui {
+  font-family: var(--font-sans);
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--scroll-thumb);
-  border-radius: 9999px;
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scroll-thumb-hover);
+/* Keep the golden wordmark logo rich and high-contrast on Warm Cream */
+.brand-logo {
+  filter: brightness(0.62) saturate(1.3) contrast(1.08);
+}
+
+/* Layered stacked-sheet sections */
+.sheet-section {
+  position: relative;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+}
+
+@media (min-width: 768px) {
+  .sheet-section {
+    border-top-left-radius: 44px;
+    border-top-right-radius: 44px;
+  }
+}
+
+/* Ensure anchor jumps clear the detached floating pill navbar */
+section[id],
+article[id] {
+  scroll-margin-top: 124px;
+}
+
+@media (min-width: 640px) {
+  section[id],
+  article[id] {
+    scroll-margin-top: 88px;
+  }
+}
+
+/* Tactile card tilt — strictly desktop-only, straightening smoothly on hover */
+.tactile-tilt-left,
+.tactile-tilt-right {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+@media (min-width: 900px) {
+  .tactile-tilt-left {
+    transform: rotate(-1.2deg);
+  }
+
+  .tactile-tilt-right {
+    transform: rotate(1.2deg);
+  }
+
+  .tactile-tilt-left:hover,
+  .tactile-tilt-left:focus-within,
+  .tactile-tilt-right:hover,
+  .tactile-tilt-right:focus-within {
+    transform: rotate(0deg) translateY(-2px);
+  }
+}
+
+/* Primary Soft Lavender CTA button */
+.btn-lavender {
+  background-color: var(--surface-lavender);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-strong);
+  transition: background-color 180ms ease, transform 150ms ease;
+}
+
+.btn-lavender:hover {
+  background-color: var(--surface-lavender-hover);
+}
+
+.btn-lavender:active {
+  transform: translateY(1px);
 }
 
 /* Hide chunky native number spinner arrows for cleaner timer inputs */
@@ -237,9 +182,23 @@ input[type="number"] {
   appearance: textfield;
 }
 
-/* Editorial serif font for the motivational quote carousel */
-.font-quote {
-  font-family: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 20, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 20, 0.32);
 }
 
 /* Subtle bottom progress hairline for the 30-second quote rotation */

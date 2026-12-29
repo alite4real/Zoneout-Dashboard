@@ -1,8 +1,8 @@
 # Zoneout Dashboard
 
-A calm, distraction-free personal focus dashboard built with **Vite**, **React**, and **Tailwind CSS**.
+A calm, editorial-modern personal focus dashboard built with **Vite**, **React**, and **Tailwind CSS**.
 
-Designed with **three selectable themes**—**Slate** (muted dark charcoal), **Honey** (warm light butter-paper yellow), and **Amber** (deep obsidian black with yellow & amber accents)—it runs entirely in your browser with no backend, no accounts, and no tracking.
+Designed with warm off-white cream (`#FDFDF4`), deep forest green (`#064A3E`), and deep charcoal (`#141414`) color-blocked **stacked sheet sections**, soft lavender (`#EEDBFF`) and warm amber (`#FF9F43`) accents, **`Newsreader` + `Inter`** typography, and tactile rounded cards. Everything runs locally in your browser with no backend, no accounts, and no tracking.
 
 > **Live Demo:** [https://zoneout-dashboard.vercel.app/](https://zoneout-dashboard.vercel.app/)
 
@@ -10,39 +10,44 @@ Designed with **three selectable themes**—**Slate** (muted dark charcoal), **H
 
 ## Features
 
-- **Motivational Quote Carousel**
-  - Displays 182 verified quotes (across `start`, `focus`, `discipline`, `resilience`, `time`, `learning`, and `rest`) right below the branding header in **Playfair Display**.
-  - Rotates automatically every 30 seconds with a subtle progress hairline, smooth fade transition, and **Previous / Pause / Next** controls.
+- **Floating Pill Navbar**
+  - Detached **Warm Cream** navigation bar with logo, quick anchor links (`Focus`, `Tasks`, `Notes`), a segmented **`Focus` / `Short` / `Long`** mode switcher, and a **Soft Lavender** **`Start Focus` / `Pause`** button synced directly to the timer.
+- **Hero & Motivational Quote Carousel**
+  - Editorial display serif hero (`Newsreader`, with `Playfair Display` fallback) paired with **182 verified quotes** across `start`, `focus`, `discipline`, `resilience`, `time`, `learning`, and `rest`.
+  - Auto-rotates every **30 seconds** with a subtle progress hairline, smooth fade transition, and **Previous / Pause / Next** controls.
 - **Customizable Pomodoro Timer**
-  - Switch between **Focus**, **Short Break**, and **Long Break** modes.
-  - Edit and save custom durations (in minutes).
-  - Circular progress ring, live countdown in the browser tab title, and an optional soft Web Audio API completion chime with a mute toggle.
-  - Press `Space` outside input fields to start, pause, or resume the timer.
-  - Drift-free timing that remembers your active countdown even if you refresh the page.
-- **Daily Task Checklist**
-  - Add tasks with `Enter` or the `+` button, check them off, delete individual items, or clear completed ones.
-  - Subtle progress bar tracking daily completion.
-- **Quick Scratchpad**
-  - A quiet notes area that saves automatically on every keystroke.
-  - Shows word/character counts, last-saved time, and a safe two-click **Clear** button.
-- **Three Themes & Gentle UI Sounds**
-  - Switch instantly between **Slate**, **Honey**, and **Amber** from the header—saved automatically with zero flicker on refresh.
-  - Optional synthesized Web Audio API button clicks, task-check pops, and completion chimes, all controlled by one mute toggle.
+  - Set inside the **Deep Forest Green** focus band with a translucent-bordered bento card, oversized serif countdown, circular progress ring, and custom durations (in minutes).
+  - Press `Space` outside input fields to start, pause, or resume.
+  - Optional synthesized Web Audio API completion chime & gentle button sounds controlled by one mute toggle.
+  - Drift-free timing that resumes your active countdown even if you refresh the page.
 - **Daily Completion Streak**
+  - High-contrast **Warm Cream** KPI card pairing an oversized serif streak count with **Warm Amber** checked day boxes, best streak, today's counts, and a 7-day history row.
   - Automatically logs a day when you complete at least one task or finish a Focus session.
-  - Displays your current streak, best streak, today's counts, and a 7-day history row.
+- **Daily Task Checklist**
+  - Tactile **Warm Cream** card on the **Deep Charcoal** workspace band (gently tilted on desktop, straightening on hover, flat on mobile).
+  - Add tasks with `Enter` or `+`, check them off, delete individual items, or clear completed ones with a progress bar and safe long-URL wrapping.
+- **Quick Scratchpad**
+  - Tactile **Warm Amber** accent card with a calm ivory writing surface that auto-saves on every keystroke.
+  - Displays word/character counts, last-saved timestamp, and a safe two-click **Clear** confirmation.
+
+---
+
+## Design System
+
+- **Surfaces & Accents:** Warm Cream `#FDFDF4`, Deep Forest Green `#064A3E`, Deep Charcoal `#141414`, Soft Lavender `#EEDBFF` (`1px solid #141414`), Warm Amber `#FF9F43`, Muted Stone `#E6E6DC`
+- **Typography:** `Newsreader` (display headlines, pull quotes, clock & KPIs, with `Playfair Display` fallback) + `Inter` (UI, navigation & body copy)
+- **Layout:** Overlapping full-width rounded-top stacked sheets (`Cream → Forest Green → Charcoal → Cream`) with subtle desktop-only card tilts disabled on smaller viewports
 
 ---
 
 ## Privacy & Data Storage
 
 Everything is saved locally in your browser using `localStorage` under `zoneout:*` keys:
-- `zoneout:theme` — selected dashboard theme (`slate`, `honey`, or `amber`)
 - `zoneout:tasks` — checklist items and completion dates
 - `zoneout:notes` — scratchpad text and last-saved timestamp
 - `zoneout:timer-settings` — custom Focus / Break durations
 - `zoneout:timer-state` — current mode and active countdown
-- `zoneout:sound-enabled` — chime preference
+- `zoneout:sound-enabled` — chime & UI sound preference
 - `zoneout:sessions` — completed focus sessions per day
 - `zoneout:streak-dates` — dates counted toward your streak
 
@@ -77,9 +82,9 @@ zoneout-dashboard/
     │   ├── Header.jsx
     │   ├── QuoteCarousel.jsx
     │   ├── PomodoroTimer.jsx
+    │   ├── StreakCounter.jsx
     │   ├── TaskChecklist.jsx
-    │   ├── Scratchpad.jsx
-    │   └── StreakCounter.jsx
+    │   └── Scratchpad.jsx
     ├── data/
     │   └── quotes.json
     ├── hooks/
