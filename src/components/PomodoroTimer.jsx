@@ -402,7 +402,13 @@ export default function PomodoroTimer({
 
       {/* Circular countdown with oversized Newsreader serif clock */}
       <div className="relative mx-auto mb-7 flex h-56 w-56 items-center justify-center sm:h-60 sm:w-60">
-        <svg className="h-full w-full -rotate-90" viewBox="0 0 216 216">
+        {isRunning && (
+          <div
+            aria-hidden="true"
+            className="anim-timer-breathe pointer-events-none absolute inset-2 rounded-full border border-[var(--surface-lavender)]/45 bg-[var(--surface-lavender)]/10"
+          />
+        )}
+        <svg className="relative h-full w-full -rotate-90" viewBox="0 0 216 216">
           <circle
             cx="108"
             cy="108"
@@ -497,7 +503,7 @@ export default function PomodoroTimer({
       {showSettings && (
         <form
           onSubmit={handleSaveSettings}
-          className="mt-6 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--surface-cream)] p-5 text-[var(--ink-dark)]"
+          className="anim-panel mt-6 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--surface-cream)] p-5 text-[var(--ink-dark)]"
         >
           <p className="eyebrow mb-3 text-[var(--ink-dark-muted)]">
             Customize durations (minutes)

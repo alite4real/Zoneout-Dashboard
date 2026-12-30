@@ -182,7 +182,7 @@ export default function App() {
         className="sheet-section z-10 -mt-8 bg-[var(--surface-forest)] pb-20 pt-12 text-[var(--ink-light)] sm:-mt-11 sm:pb-28 sm:pt-16"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="mb-8 max-w-2xl sm:mb-10">
+          <div className="scroll-reveal mb-8 max-w-2xl sm:mb-10">
             <p className="eyebrow text-[var(--ink-light-muted)]">
               Session &amp; Momentum
             </p>
@@ -192,7 +192,7 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:gap-6 min-[900px]:grid-cols-12">
+          <div className="scroll-reveal grid grid-cols-1 gap-5 sm:gap-6 min-[900px]:grid-cols-12">
             <div className="min-[900px]:col-span-7">
               <PomodoroTimer
                 settings={timerSettings}
@@ -223,7 +223,7 @@ export default function App() {
         className="sheet-section z-20 -mt-8 bg-[var(--surface-charcoal)] pb-20 pt-12 text-[var(--ink-light)] sm:-mt-11 sm:pb-28 sm:pt-16"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="mb-8 max-w-2xl sm:mb-12">
+          <div className="scroll-reveal mb-8 max-w-2xl sm:mb-12">
             <p className="eyebrow text-[var(--ink-charcoal-secondary)]">
               Daily Workspace
             </p>
@@ -233,7 +233,7 @@ export default function App() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:gap-8 min-[900px]:grid-cols-12">
+          <div className="scroll-reveal grid grid-cols-1 gap-6 sm:gap-8 min-[900px]:grid-cols-12">
             <div className="min-[900px]:col-span-7">
               <TaskChecklist
                 tasks={tasks}

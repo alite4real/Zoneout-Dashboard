@@ -87,14 +87,14 @@ export default function QuoteCarousel({ soundEnabled }) {
       {/* Hero row: display serif headline + standalone editorial date box */}
       <div className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="eyebrow mb-4 text-[var(--ink-dark-muted)]">
+          <p className="anim-rise eyebrow mb-4 text-[var(--ink-dark-muted)]">
             Private &amp; local-first
           </p>
-          <h1 className="font-editorial text-[46px] leading-[1.05] font-normal tracking-[-0.025em] text-[var(--ink-dark)] sm:text-[62px] lg:text-[72px]">
+          <h1 className="anim-rise anim-delay-1 font-editorial text-[46px] leading-[1.05] font-normal tracking-[-0.025em] text-[var(--ink-dark)] sm:text-[62px] lg:text-[72px]">
             Make space for{' '}
             <em className="italic font-normal">steady focus.</em>
           </h1>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-dark-secondary)] sm:text-[17px]">
+          <p className="anim-rise anim-delay-2 mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-dark-secondary)] sm:text-[17px]">
             A calm daily workspace with a customizable timer, checklist, scratchpad, and streak tracker — saved quietly inside your browser.
           </p>
         </div>
@@ -102,7 +102,7 @@ export default function QuoteCarousel({ soundEnabled }) {
         {/* Standalone editorial date box */}
         <aside
           aria-label={`Today is ${today.fullLabel}`}
-          className="inline-flex shrink-0 items-center gap-4 self-start rounded-[22px] border border-[var(--ink-dark)] bg-white/95 px-5 py-3.5 shadow-[0_12px_26px_-18px_rgba(20,20,20,0.25)] sm:self-end sm:flex-col sm:items-center sm:gap-1 sm:px-7 sm:py-4 sm:text-center"
+          className="anim-rise anim-delay-3 inline-flex shrink-0 items-center gap-4 self-start rounded-[22px] border border-[var(--ink-dark)] bg-white/95 px-5 py-3.5 shadow-[0_12px_26px_-18px_rgba(20,20,20,0.25)] transition-transform duration-300 hover:-translate-y-0.5 sm:self-end sm:flex-col sm:items-center sm:gap-1 sm:px-7 sm:py-4 sm:text-center"
         >
           <span className="eyebrow text-[var(--ink-dark-muted)] sm:mb-0.5">
             Today
@@ -124,7 +124,7 @@ export default function QuoteCarousel({ soundEnabled }) {
       {/* Editorial pull-quote carousel card */}
       <article
         aria-label="Daily motivational quote"
-        className="relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-white/80 p-6 sm:rounded-[30px] sm:p-9"
+        className="anim-rise anim-delay-4 relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-white/80 p-6 sm:rounded-[30px] sm:p-9"
       >
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
           <div

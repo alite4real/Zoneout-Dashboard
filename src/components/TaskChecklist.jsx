@@ -96,7 +96,7 @@ export default function TaskChecklist({
           {tasks.map((task) => (
             <li
               key={task.id}
-              className="group flex min-w-0 items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-white px-3.5 py-3 transition-colors hover:border-[var(--ink-dark)]/40"
+              className="anim-task-pop group flex min-w-0 items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-white px-3.5 py-3 transition-colors hover:border-[var(--ink-dark)]/40"
             >
               <button
                 type="button"
@@ -108,7 +108,9 @@ export default function TaskChecklist({
                     : 'border-[var(--ink-dark)]/40 bg-transparent hover:border-[var(--ink-dark)]'
                 }`}
               >
-                {task.completed && <Check className="h-3.5 w-3.5" strokeWidth={2.5} />}
+                {task.completed && (
+                  <Check className="anim-check-pop h-3.5 w-3.5" strokeWidth={2.5} />
+                )}
               </button>
 
               <button

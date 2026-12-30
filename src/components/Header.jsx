@@ -14,18 +14,18 @@ export default function Header({ isTimerRunning, onToggleTimer }) {
   };
 
   return (
-    <div className="sticky top-3 z-40 px-4 pt-3 sm:top-4 sm:px-6 sm:pt-4">
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-cream)]/95 px-4 py-2.5 shadow-[var(--shadow-nav)] sm:px-5">
+    <div className="anim-nav sticky top-3 z-40 px-4 pt-3 sm:top-4 sm:px-6 sm:pt-4">
+      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-cream)]/95 px-4 py-2.5 shadow-[var(--shadow-nav)] transition-shadow duration-300 sm:px-5">
         {/* Brand logo */}
         <a
           href="#top"
           aria-label="Zoneout Dashboard home"
-          className="flex shrink-0 items-center"
+          className="flex shrink-0 items-center transition-opacity duration-200 hover:opacity-75"
         >
           <img
             src="/logo.png"
             alt="Zoneout Dashboard"
-            className="brand-logo h-8 w-auto object-contain sm:h-9"
+            className="brand-logo h-7 w-auto object-contain sm:h-8"
           />
         </a>
 
