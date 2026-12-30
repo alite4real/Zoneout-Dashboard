@@ -131,17 +131,6 @@ export default function QuoteCarousel({ soundEnabled }) {
             key={`${current.id}-${cycleKey}`}
             className="quote-fade-in min-w-0 flex-1"
           >
-            <div className="mb-3 flex flex-wrap items-center gap-2.5">
-              <span className="eyebrow text-[var(--ink-dark-muted)]">
-                Daily Quote
-              </span>
-              {current.category && (
-                <span className="rounded-full bg-[var(--surface-stone)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-dark)]">
-                  {current.category}
-                </span>
-              )}
-            </div>
-
             <blockquote className="font-editorial text-[22px] leading-[1.3] italic text-[var(--ink-dark)] sm:text-[28px]">
               “{current.text}”
             </blockquote>
