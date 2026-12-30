@@ -84,10 +84,10 @@ export default function PomodoroTimer({
   const totalSeconds = Math.max(1, (settings[mode] || activeMode.defaultMinutes) * 60);
   const progress = Math.min(1, Math.max(0, 1 - secondsLeft / totalSeconds));
 
-  // Sync mode & running state upward so the floating navbar stays in sync.
+  // Sync running state upward so the floating navbar CTA stays in sync.
   useEffect(() => {
-    onTimerSync?.({ mode, isRunning });
-  }, [mode, isRunning, onTimerSync]);
+    onTimerSync?.(isRunning);
+  }, [isRunning, onTimerSync]);
 
   // If a running focus timer expired while the page was closed/reloading, log it once.
   useEffect(() => {
@@ -144,7 +144,6 @@ export default function PomodoroTimer({
   }, [soundEnabled]);
 
   const toggleRunRef = useRef(null);
-  const modeChangeRef = useRef(null);
 
   // Core countdown interval.
   useEffect(() => {
@@ -244,14 +243,12 @@ export default function PomodoroTimer({
   };
 
   toggleRunRef.current = handleToggleRun;
-  modeChangeRef.current = handleModeChange;
 
-  // Expose lightweight imperative triggers for the floating navbar controls.
+  // Expose lightweight imperative trigger for the floating navbar CTA.
   useEffect(() => {
     if (!controlRef) return;
     controlRef.current = {
       toggle: () => toggleRunRef.current?.(),
-      selectMode: (nextMode) => modeChangeRef.current?.(nextMode),
     };
   }, [controlRef]);
 

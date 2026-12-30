@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import quotesData from '../data/quotes.json';
-import { getReadableToday } from '../utils/date';
 import { playClick } from '../utils/sound';
 
 const ROTATE_MS = 30000;
@@ -16,12 +15,27 @@ function shuffleQuotes(list) {
   return copy;
 }
 
+/** Returns local date pieces for the standalone editorial date box. */
+function getTodayParts() {
+  const now = new Date();
+  return {
+    dayNumber: now.getDate(),
+    weekday: now.toLocaleDateString(undefined, { weekday: 'long' }),
+    monthShort: now.toLocaleDateString(undefined, { month: 'short' }),
+    fullLabel: now.toLocaleDateString(undefined, {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+    }),
+  };
+}
+
 /**
- * Editorial Warm Cream hero band with oversized Newsreader display typography
- * and the 182-quote carousel rotating smoothly every 30 seconds.
+ * Editorial Warm Cream hero band with oversized Newsreader display typography,
+ * a standalone tactile date box, and the 182-quote carousel rotating every 30s.
  */
 export default function QuoteCarousel({ soundEnabled }) {
-  const todayLabel = getReadableToday();
+  const today = useMemo(() => getTodayParts(), []);
   const deck = useMemo(() => shuffleQuotes(quotesData.quotes || []), []);
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -70,18 +84,41 @@ export default function QuoteCarousel({ soundEnabled }) {
       aria-label="Hero and daily motivational quote"
       className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14"
     >
-      {/* Hero eyebrow + display serif headline */}
-      <div className="mb-8 max-w-3xl sm:mb-10">
-        <p className="eyebrow mb-4 text-[var(--ink-dark-muted)]">
-          {todayLabel} · Private &amp; local-first
-        </p>
-        <h1 className="font-editorial text-[46px] leading-[1.05] font-normal tracking-[-0.025em] text-[var(--ink-dark)] sm:text-[62px] lg:text-[72px]">
-          Make space for{' '}
-          <em className="italic font-normal">steady focus.</em>
-        </h1>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-dark-secondary)] sm:text-[17px]">
-          A calm daily workspace with a customizable timer, checklist, scratchpad, and streak tracker — saved quietly inside your browser.
-        </p>
+      {/* Hero row: display serif headline + standalone editorial date box */}
+      <div className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl">
+          <p className="eyebrow mb-4 text-[var(--ink-dark-muted)]">
+            Private &amp; local-first
+          </p>
+          <h1 className="font-editorial text-[46px] leading-[1.05] font-normal tracking-[-0.025em] text-[var(--ink-dark)] sm:text-[62px] lg:text-[72px]">
+            Make space for{' '}
+            <em className="italic font-normal">steady focus.</em>
+          </h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ink-dark-secondary)] sm:text-[17px]">
+            A calm daily workspace with a customizable timer, checklist, scratchpad, and streak tracker — saved quietly inside your browser.
+          </p>
+        </div>
+
+        {/* Standalone editorial date box */}
+        <aside
+          aria-label={`Today is ${today.fullLabel}`}
+          className="inline-flex shrink-0 items-center gap-4 self-start rounded-[22px] border border-[var(--ink-dark)] bg-white/95 px-5 py-3.5 shadow-[0_12px_26px_-18px_rgba(20,20,20,0.25)] sm:self-end sm:flex-col sm:items-center sm:gap-1 sm:px-7 sm:py-4 sm:text-center"
+        >
+          <span className="eyebrow text-[var(--ink-dark-muted)] sm:mb-0.5">
+            Today
+          </span>
+          <span className="font-editorial text-[40px] leading-none font-normal tracking-[-0.03em] text-[var(--ink-dark)] tabular-nums sm:text-[52px]">
+            {today.dayNumber}
+          </span>
+          <div className="flex flex-col leading-tight sm:mt-0.5">
+            <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink-dark)]">
+              {today.monthShort}
+            </span>
+            <span className="text-[12px] text-[var(--ink-dark-secondary)]">
+              {today.weekday}
+            </span>
+          </div>
+        </aside>
       </div>
 
       {/* Editorial pull-quote carousel card */}

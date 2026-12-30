@@ -51,22 +51,16 @@ export default function App() {
     []
   );
 
-  // Synced snapshot from PomodoroTimer so the floating navbar stays live.
+  // Synced running state from PomodoroTimer so the floating navbar CTA stays live.
   const timerControlRef = useRef(null);
-  const [timerView, setTimerView] = useState({ mode: 'focus', isRunning: false });
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
 
-  const handleTimerSync = useCallback((next) => {
-    setTimerView((prev) =>
-      prev.mode === next.mode && prev.isRunning === next.isRunning ? prev : next
-    );
+  const handleTimerSync = useCallback((running) => {
+    setIsTimerRunning(Boolean(running));
   }, []);
 
   const handleNavToggleTimer = useCallback(() => {
     timerControlRef.current?.toggle();
-  }, []);
-
-  const handleNavSelectMode = useCallback((nextMode) => {
-    timerControlRef.current?.selectMode(nextMode);
   }, []);
 
   const todayKey = getTodayKey();
@@ -176,9 +170,7 @@ export default function App() {
       {/* Sheet 1: Warm Cream — Floating navbar & hero quote carousel */}
       <div className="bg-[var(--surface-cream)]">
         <Header
-          timerMode={timerView.mode}
-          isTimerRunning={timerView.isRunning}
-          onSelectMode={handleNavSelectMode}
+          isTimerRunning={isTimerRunning}
           onToggleTimer={handleNavToggleTimer}
         />
         <QuoteCarousel soundEnabled={soundEnabled} />
